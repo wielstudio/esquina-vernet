@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { buildWhatsAppUrl } from '@/lib/site-store';
 import { PROMOS, type PromoItem } from '@/lib/promos';
 import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
+import { PromoArt } from './PromoArt';
 import { ScrollReveal } from './ScrollReveal';
 
 function PromoCard({ promo }: { promo: PromoItem }) {
@@ -22,13 +23,7 @@ function PromoCard({ promo }: { promo: PromoItem }) {
       }
     >
       <div className="promo-media">
-        <img
-          src={promo.image}
-          alt={promo.imageAlt}
-          loading="lazy"
-          draggable={false}
-        />
-        {promo.badge && <span className="promo-badge">{promo.badge}</span>}
+        <PromoArt id={promo.id} label={promo.artLabel} />
         {promo.pastEdition && (
           <span className="promo-past">Edición anterior</span>
         )}
@@ -76,39 +71,13 @@ function PromoCard({ promo }: { promo: PromoItem }) {
         }
         .promo-media {
           position: relative;
-          aspect-ratio: 4 / 5;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: radial-gradient(
-            circle at 50% 40%,
-            var(--bg2),
-            var(--bg)
-          );
           overflow: hidden;
         }
-        .promo-media img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          display: block;
+        .promo-media :global(.art) {
           transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .promo-card:hover .promo-media img {
-          transform: scale(1.04);
-        }
-        .promo-badge {
-          position: absolute;
-          top: 0.7rem;
-          left: 0.7rem;
-          padding: 0.3rem 0.75rem;
-          font-size: 0.74rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--bg);
-          background: var(--accent);
-          border-radius: 999px;
+        .promo-card:hover .promo-media :global(.art) {
+          transform: scale(1.03);
         }
         .promo-past {
           position: absolute;

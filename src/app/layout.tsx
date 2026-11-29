@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
-import { Allura, Plus_Jakarta_Sans } from 'next/font/google';
+import { Allura, Anton, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
 const allura = Allura({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-script',
+  display: 'swap',
+});
+
+const anton = Anton({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-impact',
   display: 'swap',
 });
 
@@ -51,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-AR"
-      className={`${allura.variable} ${plusJakartaSans.variable}`}
+      className={`${allura.variable} ${anton.variable} ${plusJakartaSans.variable}`}
     >
       <head>
         <link

@@ -67,7 +67,16 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
         )}
 
         <div className="nique-hero-center">
-          <ScrollReveal>
+          <ScrollReveal className="nique-hero-logo-wrap" delayMs={150}>
+            <img
+              src="/logos/esquina-vernet-classic.svg"
+              alt="Esquina Vernet Bar"
+              className="nique-hero-logo"
+              width={520}
+              height={446}
+            />
+          </ScrollReveal>
+          <ScrollReveal className="nique-hero-copy">
             <span className="nique-hero-script">
               Parque Chacabuco · Buenos Aires
             </span>
@@ -169,9 +178,76 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
         .nique-hero-center {
           position: relative;
           z-index: 2;
-          max-width: 980px;
+          width: 100%;
+          max-width: 1280px;
           margin-inline: auto;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2rem;
           text-align: center;
+        }
+        .nique-hero-center :global(.nique-hero-logo-wrap) {
+          width: min(62vw, 300px);
+          background: radial-gradient(
+            closest-side,
+            rgba(5, 5, 5, 0.92) 55%,
+            rgba(5, 5, 5, 0) 100%
+          );
+        }
+        .nique-hero-logo {
+          display: block;
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 0 22px rgba(227, 174, 87, 0.18));
+          animation: hero-logo-float 7s ease-in-out infinite;
+          transition: filter var(--transition-slow);
+        }
+        .nique-hero-logo:hover {
+          filter: drop-shadow(0 0 32px rgba(227, 174, 87, 0.42));
+        }
+        @keyframes hero-logo-float {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+        @media (min-width: 1000px) {
+          .nique-hero-center {
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            gap: 3.5rem;
+            text-align: left;
+          }
+          .nique-hero-center :global(.nique-hero-logo-wrap) {
+            flex: 0 0 min(36%, 460px);
+            width: auto;
+          }
+          .nique-hero-center :global(.nique-hero-copy) {
+            flex: 1 1 0;
+            min-width: 0;
+          }
+          /* !important: these base rules are declared later in this block */
+          .nique-hero-title {
+            font-size: clamp(2.6rem, 4.1vw, 4.2rem) !important;
+          }
+          .nique-hero-script {
+            font-size: clamp(2.2rem, 3.3vw, 3.6rem) !important;
+          }
+          .nique-hero-subtitle {
+            margin-inline: 0 !important;
+          }
+          .nique-hero-actions {
+            justify-content: flex-start !important;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .nique-hero-logo {
+            animation: none;
+          }
         }
         .nique-hero-script {
           display: block;

@@ -1,8 +1,12 @@
 import React from 'react';
 import {
   LOGO_ESQUINA_PATH,
+  LOGO_INLINE_HEIGHT,
   LOGO_INLINE_TRANSFORM,
   LOGO_INLINE_VIEWBOX,
+  LOGO_INLINE_WIDTH,
+  LOGO_STAR_PATH,
+  LOGO_STAR_TRANSFORM,
   LOGO_VERNET_PATH,
 } from './logoPaths';
 
@@ -24,7 +28,7 @@ export function EsquinaVernetLogo({
     <span className={`brand-logo-link ${className}`}>
       <svg
         height={height}
-        width={(height * 346) / 58}
+        width={(height * LOGO_INLINE_WIDTH) / LOGO_INLINE_HEIGHT}
         viewBox={LOGO_INLINE_VIEWBOX}
         role="img"
         aria-label="Esquina Vernet"
@@ -58,6 +62,27 @@ export function EsquinaVernetLogo({
             fill="#FFC812"
             stroke="#FFC812"
             strokeWidth="4"
+          />
+        </g>
+        <g
+          className="brand-star"
+          transform={LOGO_STAR_TRANSFORM}
+          strokeLinejoin="round"
+        >
+          <path
+            d={LOGO_STAR_PATH}
+            transform="translate(-2 2)"
+            fill="#000"
+            stroke="#000"
+            strokeWidth="5"
+          />
+          <path
+            className="brand-star-fill"
+            d={LOGO_STAR_PATH}
+            fill="#FFC812"
+            stroke="#000"
+            strokeWidth="3"
+            paintOrder="stroke"
           />
         </g>
       </svg>

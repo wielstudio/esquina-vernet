@@ -204,8 +204,19 @@ button {
 }
 
 .brand-logo-link .brand-esquina,
-.brand-logo-link .brand-vernet {
+.brand-logo-link .brand-vernet,
+.brand-logo-link .brand-star-fill {
   transition: fill var(--transition-tactile), stroke var(--transition-tactile);
+}
+
+.brand-logo-link .brand-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+a:hover > .brand-logo-link .brand-star-fill,
+.brand-logo-link:hover .brand-star-fill {
+  fill: #fff;
 }
 
 a:hover > .brand-logo-link .brand-esquina,

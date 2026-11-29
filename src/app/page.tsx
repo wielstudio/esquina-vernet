@@ -7,6 +7,8 @@ import { FloatingUtilities } from '@/components/FloatingUtilities';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { MenuSection } from '@/components/MenuSection';
+import { ProductsCarousel } from '@/components/ProductsCarousel';
+import { PromosCarousel } from '@/components/PromosCarousel';
 import { ReservationsSection } from '@/components/ReservationsSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { StandUpSection } from '@/components/StandUpSection';
@@ -93,6 +95,10 @@ export default function HomePage() {
           highlights={config.highlights}
           kitchenGalleryUrls={config.kitchenGalleryUrls}
         />
+
+        <ProductsCarousel />
+
+        <PromosCarousel />
 
         <StandUpSection
           events={config.events}

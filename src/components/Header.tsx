@@ -13,6 +13,7 @@ import {
   MapPinIcon,
   MenuIcon,
 } from './Icons';
+import { PromoBanner } from './PromoBanner';
 
 interface HeaderProps {
   promoBanner: string;
@@ -22,6 +23,7 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
+  { label: 'Promos', href: '#promos' },
   { label: 'Carta', href: '#carta' },
   { label: 'Shows', href: '#shows' },
   { label: 'Reservas', href: '#reservas' },
@@ -237,6 +239,8 @@ export function Header({
             </nav>
           </div>
         )}
+
+        <PromoBanner />
       </header>
 
       <style jsx>{`

@@ -1,4 +1,10 @@
 import React from 'react';
+import {
+  LOGO_ESQUINA_PATH,
+  LOGO_INLINE_TRANSFORM,
+  LOGO_INLINE_VIEWBOX,
+  LOGO_VERNET_PATH,
+} from './logoPaths';
 
 interface IconProps {
   size?: number;
@@ -12,51 +18,49 @@ export function EsquinaVernetLogo({
   compact?: boolean;
   className?: string;
 }) {
+  // One-line wordmark from the street logo: ESQUINA white + VERNET yellow.
+  const height = compact ? 30 : 38;
   return (
     <span className={`brand-logo-link ${className}`}>
       <svg
-        width={compact ? 28 : 34}
-        height={compact ? 28 : 34}
-        viewBox="0 0 40 40"
-        fill="none"
-        aria-hidden="true"
-        className="brand-mark-frame"
+        height={height}
+        width={(height * 346) / 58}
+        viewBox={LOGO_INLINE_VIEWBOX}
+        role="img"
+        aria-label="Esquina Vernet"
       >
-        <rect
-          className="brand-mark-border"
-          x="2"
-          y="2"
-          width="36"
-          height="36"
-          rx="2"
-          stroke="#9E8457"
-          strokeOpacity="0.6"
-          strokeWidth="1.2"
-        />
-        <path
-          className="brand-mark-e"
-          d="M10 11H20V14.2H13.5V18.5H18.8V21.6H13.5V25.8H20V29H10V11Z"
-          fill="#EDE6DA"
-        />
-        <path
-          className="brand-mark-v"
-          d="M22.2 11H25.5L28.2 23.6L30.9 11H34.2L29.9 29H26.5L22.2 11Z"
-          fill="#C98236"
-        />
-        <rect x="31.5" y="6.5" width="3" height="3" fill="#6E212B" />
+        <g transform={LOGO_INLINE_TRANSFORM} strokeLinejoin="round">
+          <path
+            d={LOGO_ESQUINA_PATH}
+            transform="translate(-3 3)"
+            fill="#000"
+            stroke="#000"
+            strokeWidth="7"
+          />
+          <path
+            className="brand-esquina"
+            d={LOGO_ESQUINA_PATH}
+            fill="#fff"
+            stroke="#000"
+            strokeWidth="5"
+            paintOrder="stroke"
+          />
+          <path
+            d={LOGO_VERNET_PATH}
+            transform="translate(-3 3)"
+            fill="#000"
+            stroke="#000"
+            strokeWidth="10"
+          />
+          <path
+            className="brand-vernet"
+            d={LOGO_VERNET_PATH}
+            fill="#FFC812"
+            stroke="#FFC812"
+            strokeWidth="4"
+          />
+        </g>
       </svg>
-      <span
-        className="brand-wordmark font-mono-program"
-        style={{
-          fontSize: compact ? '0.88rem' : '0.98rem',
-          fontWeight: 500,
-          letterSpacing: '0.14em',
-          textTransform: 'uppercase',
-          lineHeight: 1,
-        }}
-      >
-        ESQUINA VERNET
-      </span>
     </span>
   );
 }

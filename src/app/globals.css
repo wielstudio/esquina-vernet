@@ -198,28 +198,25 @@ button {
   gap: 0.7rem;
 }
 
-.brand-logo-link .brand-mark-e,
-.brand-logo-link .brand-mark-v,
-.brand-logo-link .brand-mark-border,
-.brand-logo-link .brand-wordmark {
-  transition: fill var(--transition-tactile), stroke var(--transition-tactile),
-    stroke-opacity var(--transition-tactile), color var(--transition-tactile);
+.brand-logo-link svg {
+  display: block;
+  overflow: visible;
 }
 
-.brand-logo-link:hover .brand-mark-e {
-  fill: #c98236;
+.brand-logo-link .brand-esquina,
+.brand-logo-link .brand-vernet {
+  transition: fill var(--transition-tactile), stroke var(--transition-tactile);
 }
 
-.brand-logo-link:hover .brand-mark-v {
-  fill: #ede6da;
+a:hover > .brand-logo-link .brand-esquina,
+.brand-logo-link:hover .brand-esquina {
+  fill: #ffc812;
 }
 
-.brand-logo-link:hover .brand-mark-border {
-  stroke-opacity: 1;
-}
-
-.brand-logo-link:hover .brand-wordmark {
-  color: var(--nique-primary);
+a:hover > .brand-logo-link .brand-vernet,
+.brand-logo-link:hover .brand-vernet {
+  fill: #fff;
+  stroke: #fff;
 }
 
 /* Scroll Reveal */

@@ -6,13 +6,7 @@ import {
   VENUE_INFO,
   type OpeningHourDay,
 } from '@/lib/site-store';
-import {
-  ClockIcon,
-  CloseIcon,
-  EsquinaVernetLogo,
-  MapPinIcon,
-  MenuIcon,
-} from './Icons';
+import { CloseIcon, EsquinaVernetLogo, MenuIcon } from './Icons';
 import { PromoBanner } from './PromoBanner';
 
 interface HeaderProps {
@@ -28,6 +22,11 @@ const NAV_LINKS = [
   { label: 'Shows', href: '#shows' },
   { label: 'Reservas', href: '#reservas' },
   { label: 'Contacto', href: '#contacto' },
+];
+
+const HIGHLIGHT_LINKS = [
+  { label: 'Stand up', href: '#shows' },
+  { label: 'Karaoke', href: '#promos' },
 ];
 
 export function Header({
@@ -146,24 +145,14 @@ export function Header({
           </a>
 
           <nav aria-label="Navegación principal" className="desktop-nav">
-            <a
-              href="#reservas"
-              aria-label="Ver horarios en vivo"
-              title="Horarios"
-              className="nav-icon-btn"
-            >
-              <ClockIcon size={17} />
-            </a>
-            <a
-              href={VENUE_INFO.mapsDirectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Cómo llegar a Av. Vernet 101"
-              title="Cómo llegar"
-              className="nav-icon-btn"
-            >
-              <MapPinIcon size={17} />
-            </a>
+            <span className="nav-tagline">
+              {HIGHLIGHT_LINKS.map((item, i) => (
+                <React.Fragment key={item.href}>
+                  {i > 0 && <span aria-hidden="true">·</span>}
+                  <a href={item.href}>{item.label}</a>
+                </React.Fragment>
+              ))}
+            </span>
             {NAV_LINKS.map((item) => (
               <a key={item.href} href={item.href} className="nav-link">
                 {item.label}
@@ -247,19 +236,29 @@ export function Header({
         .desktop-nav {
           display: none;
         }
-        .nav-icon-btn,
         .nav-link {
           border-radius: 500px;
           color: var(--ink-cream);
           transition: background-color var(--transition-tactile),
             color var(--transition-tactile);
         }
-        .nav-icon-btn {
-          width: 36px;
-          height: 36px;
+        .nav-tagline {
           display: inline-flex;
           align-items: center;
-          justify-content: center;
+          gap: 0.45rem;
+          margin-right: 0.75rem;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #ffc812;
+        }
+        .nav-tagline a {
+          color: #ffc812;
+          transition: color var(--transition-tactile);
+        }
+        .nav-tagline a:hover {
+          color: #fff;
         }
         .nav-link {
           font-size: 0.78rem;
@@ -269,7 +268,6 @@ export function Header({
           padding: 0.55rem 1rem;
           border: 1px solid transparent;
         }
-        .nav-icon-btn:hover,
         .nav-link:hover {
           background-color: rgba(255, 255, 255, 0.06);
           color: var(--accent-brass);

@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { buildWhatsAppUrl } from '@/lib/site-store';
 import { PROMOS, type PromoItem } from '@/lib/promos';
 import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
 import { PromoArt } from './PromoArt';
 import { ScrollReveal } from './ScrollReveal';
+
+const AUTOPLAY_MS = 3000;
 
 function PromoCard({ promo }: { promo: PromoItem }) {
   const p = promo.palette;
@@ -50,7 +52,8 @@ function PromoCard({ promo }: { promo: PromoItem }) {
 
       <style jsx>{`
         .promo-card {
-          flex: 0 0 min(82%, 320px);
+          /* 1 card on mobile, 2 on tablet, 3 on desktop (track gap = 1rem) */
+          flex: 0 0 85%;
           scroll-snap-align: start;
           display: flex;
           flex-direction: column;
@@ -62,6 +65,16 @@ function PromoCard({ promo }: { promo: PromoItem }) {
           transition: transform var(--transition-tactile),
             box-shadow var(--transition-tactile),
             border-color var(--transition-tactile);
+        }
+        @media (min-width: 640px) {
+          .promo-card {
+            flex-basis: calc((100% - 1rem) / 2);
+          }
+        }
+        @media (min-width: 1000px) {
+          .promo-card {
+            flex-basis: calc((100% - 2rem) / 3);
+          }
         }
         .promo-card:hover {
           transform: translateY(-4px);
@@ -174,14 +187,31 @@ function PromoCard({ promo }: { promo: PromoItem }) {
 
 export function PromosCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
-  const scrollByCard = (dir: 1 | -1) => {
+  /** Move one card; wraps around at both ends. */
+  const scrollByCard = useCallback((dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>('article');
     const step = (card?.offsetWidth ?? 320) + 16;
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
+    const maxLeft = el.scrollWidth - el.clientWidth;
+    if (dir === 1 && el.scrollLeft >= maxLeft - 4) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (dir === -1 && el.scrollLeft <= 4) {
+      el.scrollTo({ left: maxLeft, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+  }, []);
+
+  // Autoplay: next card every 3 s (paused on hover/focus or reduced motion).
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => scrollByCard(1), AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, scrollByCard]);
 
   return (
     <section
@@ -234,6 +264,11 @@ export function PromosCarousel() {
             tabIndex={0}
             role="region"
             aria-label="Carrusel de promociones"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
           >
             {PROMOS.map((promo) => (
               <PromoCard key={promo.id} promo={promo} />
@@ -257,7 +292,7 @@ export function PromosCarousel() {
           overflow-x: auto;
           scroll-snap-type: x mandatory;
           scrollbar-width: none;
-          padding: 0.5rem 0.25rem 1rem;
+          padding: 0.75rem 0 1.25rem;
         }
         .promos-track::-webkit-scrollbar {
           display: none;

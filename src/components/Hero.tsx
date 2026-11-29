@@ -45,6 +45,7 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
       {/* Nique Signature Full-Screen Atmospheric Hero */}
       {/* INTERNAL NOTE: Replace architectural stage with the verified nighttime facade photograph of Esquina Vernet (Av. Vernet 101). */}
       <div className="nique-hero-canvas">
+        <div className="nique-hero-bg" aria-hidden="true" />
         {hasRealPhoto ? (
           <>
             <img
@@ -62,21 +63,7 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
             <div className="nique-hero-scrim" aria-hidden="true" />
           </>
         ) : (
-          <div className="nique-hero-empty-stage" aria-hidden="true">
-            <span className="nique-stage-tag">
-              FACHADA NOCTURNA · AV. VERNET 101 · CARGAR EN{' '}
-              <a
-                href="/admin"
-                style={{
-                  color: 'var(--nique-primary)',
-                  textDecoration: 'underline',
-                  pointerEvents: 'auto',
-                }}
-              >
-                /ADMIN
-              </a>
-            </span>
-          </div>
+          <div className="nique-hero-scrim" aria-hidden="true" />
         )}
 
         <div className="nique-hero-center">
@@ -156,32 +143,28 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
             ),
             #050505;
         }
+        /* Line-art city illustration (public/background.svg), inverted for the dark theme */
+        .nique-hero-bg {
+          position: absolute;
+          inset: 0;
+          background-image: url('/background.svg');
+          background-size: cover;
+          background-position: 70% center;
+          background-repeat: no-repeat;
+          filter: invert(1) sepia(0.35) saturate(1.4);
+          opacity: 0.3;
+          z-index: 0;
+        }
         .nique-hero-scrim {
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            circle at 50% 50%,
-            rgba(5, 5, 5, 0.45) 0%,
-            rgba(5, 5, 5, 0.78) 100%
+            ellipse at 50% 50%,
+            rgba(5, 5, 5, 0.72) 0%,
+            rgba(5, 5, 5, 0.38) 55%,
+            rgba(5, 5, 5, 0.7) 100%
           );
           z-index: 1;
-        }
-        .nique-hero-empty-stage {
-          position: absolute;
-          inset: 1.5rem;
-          border: 1px solid var(--nique-border);
-          border-radius: 10px;
-          display: flex;
-          align-items: flex-start;
-          justify-content: flex-end;
-          padding: 1.15rem 1.35rem;
-          pointer-events: none;
-        }
-        .nique-stage-tag {
-          font-size: 0.7rem;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.48);
         }
         .nique-hero-center {
           position: relative;

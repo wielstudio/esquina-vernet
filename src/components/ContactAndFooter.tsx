@@ -150,18 +150,11 @@ export function ContactAndFooter() {
                 className="footer-logos"
               >
                 <img
-                  src="/logos/esquina-vernet-street.svg"
+                  src="/logos/esquina-vernet-show.svg"
                   alt="Esquina Vernet · Canto bar, cena show, stand up"
-                  className="footer-logo footer-logo-street"
-                  width={220}
-                  height={154}
-                />
-                <img
-                  src="/logos/esquina-vernet-classic.svg"
-                  alt="Esquina Vernet Bar"
-                  className="footer-logo footer-logo-classic"
-                  width={220}
-                  height={154}
+                  className="footer-logo"
+                  width={260}
+                  height={141}
                 />
               </a>
               <p
@@ -311,7 +304,7 @@ export function ContactAndFooter() {
           }
           .footer-logo {
             display: block;
-            width: clamp(150px, 18vw, 220px);
+            width: clamp(200px, 22vw, 280px);
             height: auto;
             opacity: 0.92;
             transition: opacity var(--transition-tactile),

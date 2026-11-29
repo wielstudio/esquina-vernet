@@ -1,14 +1,14 @@
 import React from 'react';
 import {
-  LOGO_ESQUINA_PATH,
-  LOGO_INLINE_HEIGHT,
-  LOGO_INLINE_TRANSFORM,
-  LOGO_INLINE_VIEWBOX,
-  LOGO_INLINE_WIDTH,
-  LOGO_STAR_PATH,
-  LOGO_STAR_TRANSFORM,
-  LOGO_VERNET_PATH,
-} from './logoPaths';
+  NAV_LOGO_BACKE,
+  NAV_LOGO_BACKV,
+  NAV_LOGO_ESQUINA,
+  NAV_LOGO_HEIGHT,
+  NAV_LOGO_STAR,
+  NAV_LOGO_VERNET,
+  NAV_LOGO_WIDTH,
+  type LogoPath,
+} from './navLogoPaths';
 
 interface IconProps {
   size?: number;
@@ -22,69 +22,29 @@ export function EsquinaVernetLogo({
   compact?: boolean;
   className?: string;
 }) {
-  // One-line wordmark from the street logo: ESQUINA white + VERNET yellow.
-  const height = compact ? 30 : 38;
+  // One-line wordmark from the show logo: ESQUINA white + VERNET yellow + star.
+  const height = compact ? 32 : 40;
+  const layer = (paths: readonly LogoPath[], fill: string, cls?: string) => (
+    <g className={cls} fill={fill}>
+      {paths.map(([d, x, y], i) => (
+        <path key={i} d={d} transform={`translate(${x} ${y})`} />
+      ))}
+    </g>
+  );
   return (
     <span className={`brand-logo-link ${className}`}>
       <svg
         height={height}
-        width={(height * LOGO_INLINE_WIDTH) / LOGO_INLINE_HEIGHT}
-        viewBox={LOGO_INLINE_VIEWBOX}
+        width={Math.round((height * NAV_LOGO_WIDTH) / NAV_LOGO_HEIGHT)}
+        viewBox={`0 0 ${NAV_LOGO_WIDTH} ${NAV_LOGO_HEIGHT}`}
         role="img"
         aria-label="Esquina Vernet"
       >
-        <g transform={LOGO_INLINE_TRANSFORM} strokeLinejoin="round">
-          <path
-            d={LOGO_ESQUINA_PATH}
-            transform="translate(-3 3)"
-            fill="#000"
-            stroke="#000"
-            strokeWidth="7"
-          />
-          <path
-            className="brand-esquina"
-            d={LOGO_ESQUINA_PATH}
-            fill="#fff"
-            stroke="#000"
-            strokeWidth="5"
-            paintOrder="stroke"
-          />
-          <path
-            d={LOGO_VERNET_PATH}
-            transform="translate(-3 3)"
-            fill="#000"
-            stroke="#000"
-            strokeWidth="10"
-          />
-          <path
-            className="brand-vernet"
-            d={LOGO_VERNET_PATH}
-            fill="#FFC812"
-            stroke="#FFC812"
-            strokeWidth="4"
-          />
-        </g>
-        <g
-          className="brand-star"
-          transform={LOGO_STAR_TRANSFORM}
-          strokeLinejoin="round"
-        >
-          <path
-            d={LOGO_STAR_PATH}
-            transform="translate(-2 2)"
-            fill="#000"
-            stroke="#000"
-            strokeWidth="5"
-          />
-          <path
-            className="brand-star-fill"
-            d={LOGO_STAR_PATH}
-            fill="#FFC812"
-            stroke="#000"
-            strokeWidth="3"
-            paintOrder="stroke"
-          />
-        </g>
+        {layer(NAV_LOGO_BACKE, '#0B0B0B')}
+        {layer(NAV_LOGO_BACKV, '#0B0B0B')}
+        {layer(NAV_LOGO_ESQUINA, '#FAFAFA', 'brand-esquina')}
+        {layer(NAV_LOGO_VERNET, '#FFC812', 'brand-vernet')}
+        {layer(NAV_LOGO_STAR, '#FFC812', 'brand-star-fill')}
       </svg>
     </span>
   );

@@ -15,11 +15,46 @@ interface BrandPropositionProps {
 }
 
 const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
-  { id: 'kf-1', label: 'Pizzas al horno', tag: 'Imagen próximamente', aspectRatio: '4/5' },
-  { id: 'kf-2', label: 'Burgers de la casa', tag: 'Archivo visual', aspectRatio: '4/5' },
-  { id: 'kf-3', label: 'Tapeos para la mesa', tag: 'Imagen próximamente', aspectRatio: '4/5' },
-  { id: 'kf-4', label: 'Tragos y barra', tag: 'Imagen del local', aspectRatio: '4/5' },
-  { id: 'kf-5', label: 'Cerveza y ronda', tag: 'Archivo visual', aspectRatio: '4/5' },
+  {
+    id: 'kf-1',
+    label: 'La barra',
+    tag: 'Imagen del local',
+    aspectRatio: '4/5',
+    imageUrl: '/venue/barra.webp',
+    alt: 'La barra de Esquina Vernet con luces de neón',
+  },
+  {
+    id: 'kf-2',
+    label: 'Pizzas al horno',
+    tag: 'Imagen del local',
+    aspectRatio: '4/5',
+    imageUrl: '/products/pizza-muzzarella.webp',
+    alt: 'Pizza de muzzarella al horno',
+  },
+  {
+    id: 'kf-3',
+    label: 'La esquina de Vernet',
+    tag: 'Imagen del local',
+    aspectRatio: '4/5',
+    imageUrl: '/venue/esquina.webp',
+    alt: 'Fachada de Esquina Vernet de noche, con guirnaldas de luces',
+  },
+  {
+    id: 'kf-4',
+    label: 'Burgers de la casa',
+    tag: 'Imagen del local',
+    aspectRatio: '4/5',
+    imageUrl: '/products/burger-papas.webp',
+    alt: 'Hamburguesa de la casa con papas',
+  },
+  {
+    id: 'kf-5',
+    label: 'Tapeos para la mesa',
+    tag: 'Imagen del local',
+    aspectRatio: '4/5',
+    imageUrl: '/products/papas-bowls.webp',
+    alt: 'Bowls de papas para compartir',
+  },
 ];
 
 export function BrandProposition({

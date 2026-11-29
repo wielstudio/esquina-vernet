@@ -191,32 +191,34 @@ button {
   transform: translateY(-1px);
 }
 
-/* Subtle Logo Hover Effect */
+/* Logo hover: colors swap, no movement */
 .brand-logo-link {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  transition: transform var(--transition-tactile), opacity var(--transition-tactile);
 }
 
-.brand-logo-link .brand-mark-frame {
-  transition: transform var(--transition-tactile), stroke var(--transition-tactile);
-}
-
+.brand-logo-link .brand-mark-e,
+.brand-logo-link .brand-mark-v,
+.brand-logo-link .brand-mark-border,
 .brand-logo-link .brand-wordmark {
-  transition: letter-spacing var(--transition-tactile), color var(--transition-tactile);
+  transition: fill var(--transition-tactile), stroke var(--transition-tactile),
+    stroke-opacity var(--transition-tactile), color var(--transition-tactile);
 }
 
-.brand-logo-link:hover {
-  transform: translateY(-1px);
+.brand-logo-link:hover .brand-mark-e {
+  fill: #c98236;
 }
 
-.brand-logo-link:hover .brand-mark-frame {
-  transform: scale(1.04);
+.brand-logo-link:hover .brand-mark-v {
+  fill: #ede6da;
+}
+
+.brand-logo-link:hover .brand-mark-border {
+  stroke-opacity: 1;
 }
 
 .brand-logo-link:hover .brand-wordmark {
-  letter-spacing: 0.16em;
   color: var(--nique-primary);
 }
 

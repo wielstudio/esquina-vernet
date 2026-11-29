@@ -80,6 +80,7 @@ export default function HomePage() {
       <Header
         promoBanner={config.promoBanner}
         promoBannerEnabled={config.promoBannerEnabled}
+        openingHours={config.openingHours}
       />
 
       <main>

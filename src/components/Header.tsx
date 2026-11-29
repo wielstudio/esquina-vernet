@@ -1,11 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ClockIcon, CloseIcon, EsquinaVernetLogo, MenuIcon } from './Icons';
+import React, { useEffect, useState } from 'react';
+import {
+  evaluateOpenStatus,
+  VENUE_INFO,
+  type OpeningHourDay,
+} from '@/lib/site-store';
+import {
+  ClockIcon,
+  CloseIcon,
+  EsquinaVernetLogo,
+  MapPinIcon,
+  MenuIcon,
+} from './Icons';
 
 interface HeaderProps {
   promoBanner: string;
   promoBannerEnabled: boolean;
+  openingHours: OpeningHourDay[];
 }
 
 const NAV_LINKS = [
@@ -16,8 +28,29 @@ const NAV_LINKS = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
-export function Header({ promoBanner, promoBannerEnabled }: HeaderProps) {
+export function Header({
+  promoBanner,
+  promoBannerEnabled,
+  openingHours,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [status, setStatus] = useState<ReturnType<
+    typeof evaluateOpenStatus
+  > | null>(null);
+
+  // Evaluated on the client only to avoid hydration mismatches.
+  useEffect(() => {
+    setStatus(evaluateOpenStatus(openingHours));
+    const timer = window.setInterval(
+      () => setStatus(evaluateOpenStatus(openingHours)),
+      30000
+    );
+    return () => window.clearInterval(timer);
+  }, [openingHours]);
+
+  const today = status?.today;
+  const hoursLabel =
+    today && today.open ? `Hoy ${today.from}–${today.to}` : 'Hoy cerrado';
 
   return (
     <>
@@ -32,22 +65,69 @@ export function Header({ promoBanner, promoBannerEnabled }: HeaderProps) {
           borderBottom: '1px solid var(--nique-border)',
         }}
       >
-        {promoBannerEnabled && promoBanner.trim().length > 0 && (
+        <div
+          style={{
+            backgroundColor: 'var(--nique-surface)',
+            borderBottom: '1px solid var(--nique-border)',
+            padding: '0.35rem 0',
+          }}
+        >
           <div
+            className="container"
             style={{
-              backgroundColor: 'var(--nique-surface)',
-              borderBottom: '1px solid var(--nique-border)',
-              padding: '0.35rem 1rem',
-              textAlign: 'center',
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              columnGap: '1.25rem',
+              rowGap: '0.15rem',
               fontSize: '0.72rem',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               color: 'var(--nique-primary)',
             }}
           >
-            {promoBanner}
+            <span>
+              {VENUE_INFO.address} · {VENUE_INFO.neighborhood}
+              {promoBannerEnabled && promoBanner.trim().length > 0 && (
+                <> · {promoBanner}</>
+              )}
+            </span>
+
+            {status && (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.6rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <span>{hoursLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    color: status.isOpen ? '#9ae6b4' : '#d98c96',
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      backgroundColor: status.isOpen ? '#6ee797' : '#d98c96',
+                    }}
+                  />
+                  {status.isOpen ? 'Abierto ahora' : 'Cerrado ahora'}
+                </span>
+              </span>
+            )}
           </div>
-        )}
+        </div>
 
         <div
           className="container"
@@ -62,6 +142,32 @@ export function Header({ promoBanner, promoBannerEnabled }: HeaderProps) {
           <a href="#inicio" aria-label="Esquina Vernet - Inicio">
             <EsquinaVernetLogo compact />
           </a>
+
+          <nav aria-label="Navegación principal" className="desktop-nav">
+            <a
+              href="#reservas"
+              aria-label="Ver horarios en vivo"
+              title="Horarios"
+              className="nav-icon-btn"
+            >
+              <ClockIcon size={17} />
+            </a>
+            <a
+              href={VENUE_INFO.mapsDirectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Cómo llegar a Av. Vernet 101"
+              title="Cómo llegar"
+              className="nav-icon-btn"
+            >
+              <MapPinIcon size={17} />
+            </a>
+            {NAV_LINKS.map((item) => (
+              <a key={item.href} href={item.href} className="nav-link">
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <a
@@ -133,89 +239,49 @@ export function Header({ promoBanner, promoBannerEnabled }: HeaderProps) {
         )}
       </header>
 
-      {/* Nique Signature Floating Bottom White Pill Navbar */}
-      <nav aria-label="Navegación principal" className="nique-floating-pill">
-        <a
-          href="#reservas"
-          aria-label="Ver horarios en vivo"
-          title="Horarios"
-          className="pill-icon-btn"
-        >
-          <ClockIcon size={17} />
-        </a>
-
-        {NAV_LINKS.map((item) => (
-          <a key={item.href} href={item.href} className="pill-link">
-            {item.label}
-          </a>
-        ))}
-
-        <a href="#reservas" className="pill-cta">
-          Reservar mesa
-        </a>
-      </nav>
-
       <style jsx>{`
-        .nique-floating-pill {
+        .desktop-nav {
           display: none;
+        }
+        .nav-icon-btn,
+        .nav-link {
+          border-radius: 500px;
+          color: var(--ink-cream);
+          transition: background-color var(--transition-tactile),
+            color var(--transition-tactile);
+        }
+        .nav-icon-btn {
+          width: 36px;
+          height: 36px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .nav-link {
+          font-size: 0.78rem;
+          font-weight: 500;
+          letter-spacing: 0.75px;
+          text-transform: uppercase;
+          padding: 0.55rem 1rem;
+          border: 1px solid transparent;
+        }
+        .nav-icon-btn:hover,
+        .nav-link:hover {
+          background-color: rgba(255, 255, 255, 0.06);
+          color: var(--accent-brass);
+        }
+        .nav-link:hover {
+          border-color: var(--nique-border);
         }
         @media (min-width: 900px) {
           .mobile-menu-btn,
           .mobile-drawer {
             display: none !important;
           }
-          .nique-floating-pill {
-            position: fixed;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 99;
+          .desktop-nav {
             display: inline-flex;
             align-items: center;
-            gap: 2px;
-            height: 68px;
-            padding: 10px 12px;
-            background-color: #ffffff;
-            color: #081212;
-            border-radius: 500px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-          }
-          .pill-icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 500px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #081212;
-          }
-          .pill-icon-btn:hover {
-            background-color: #f3f3f3;
-          }
-          .pill-link {
-            font-size: 15px;
-            font-weight: 500;
-            padding: 10px 16px;
-            border-radius: 500px;
-            color: #081212;
-          }
-          .pill-link:hover {
-            background-color: #f3f3f3;
-          }
-          .pill-cta {
-            font-size: 13px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.75px;
-            padding: 12px 20px;
-            border-radius: 500px;
-            background-color: #090a0a;
-            color: #ffffff;
-            margin-left: 6px;
-            white-space: nowrap;
-          }
-          .pill-cta:hover {
-            background-color: var(--accent-oxblood);
+            gap: 0.25rem;
           }
         }
       `}</style>

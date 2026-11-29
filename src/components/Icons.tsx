@@ -23,6 +23,7 @@ export function EsquinaVernetLogo({
         className="brand-mark-frame"
       >
         <rect
+          className="brand-mark-border"
           x="2"
           y="2"
           width="36"
@@ -33,10 +34,12 @@ export function EsquinaVernetLogo({
           strokeWidth="1.2"
         />
         <path
+          className="brand-mark-e"
           d="M10 11H20V14.2H13.5V18.5H18.8V21.6H13.5V25.8H20V29H10V11Z"
           fill="#EDE6DA"
         />
         <path
+          className="brand-mark-v"
           d="M22.2 11H25.5L28.2 23.6L30.9 11H34.2L29.9 29H26.5L22.2 11Z"
           fill="#C98236"
         />
@@ -271,6 +274,26 @@ export function PhoneIcon({ size = 18, className }: IconProps) {
       aria-hidden="true"
     >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
+export function MailIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
     </svg>
   );
 }

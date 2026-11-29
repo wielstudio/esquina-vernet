@@ -1,0 +1,265 @@
+:root {
+  /* Exact Nique (Figma 1163759580061385287) tokens adapted to Esquina Vernet */
+  --nique-bg: #050505;
+  --nique-surface: #0b0b0b;
+  --nique-white: #ffffff;
+  --nique-muted: rgba(255, 255, 255, 0.6);
+  --nique-primary: #face8d;
+  --nique-button-bg: #f8d49e;
+  --nique-dark-ink: #081212;
+  --nique-pill-cta: #090a0a;
+  --nique-border: rgba(255, 255, 255, 0.1);
+  --nique-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Compatibility aliases */
+  --paper-black: var(--nique-bg);
+  --paper-charcoal: var(--nique-surface);
+  --paper-sheet: #0e0e0e;
+  --paper-warm: #090808;
+  --ink-cream: var(--nique-white);
+  --ink-ash: var(--nique-muted);
+  --ink-dim: rgba(255, 255, 255, 0.42);
+  --accent-brass: var(--nique-primary);
+  --accent-sodium: var(--nique-button-bg);
+  --accent-oxblood: #6e212b;
+  --accent-oxblood-deep: #49151c;
+  --rule-hairline: var(--nique-border);
+  --rule-strong: var(--nique-border-strong);
+  --rule-brass: rgba(250, 206, 141, 0.4);
+
+  --transition-tactile: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--nique-bg);
+  color: var(--nique-white);
+  font-family: 'Chillax', var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  background-color: var(--nique-bg);
+  color: var(--nique-white);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar matching Nique palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nique-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(250, 206, 141, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nique-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 206, 141, 0.28) var(--nique-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-tactile), opacity var(--transition-tactile),
+    border-color var(--transition-tactile), background-color var(--transition-tactile),
+    transform var(--transition-tactile);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: color var(--transition-tactile), opacity var(--transition-tactile),
+    border-color var(--transition-tactile), background-color var(--transition-tactile),
+    transform var(--transition-tactile);
+}
+
+.font-display {
+  font-family: 'Chillax', var(--font-sans), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.font-script {
+  font-family: var(--font-script), Georgia, serif;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--nique-primary);
+}
+
+.font-mono-program {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Nique Script Eyebrow (.heading-h1-italic / .heading-h2-italic) */
+.nique-eyebrow {
+  display: block;
+  font-family: var(--font-script), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  line-height: 0.9;
+  color: var(--nique-primary);
+  margin-bottom: 0.25rem;
+}
+
+/* Nique Pill Buttons (.button.primary & .button.default) */
+.btn-editorial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--nique-button-bg);
+  color: var(--nique-dark-ink);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid var(--nique-button-bg);
+  border-radius: 500px;
+}
+
+.btn-editorial-primary:hover {
+  background-color: var(--nique-white);
+  border-color: var(--nique-white);
+  transform: translateY(-1px);
+}
+
+.btn-editorial-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem 1.5rem;
+  background-color: transparent;
+  color: var(--nique-white);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid var(--nique-border);
+  border-radius: 500px;
+}
+
+.btn-editorial-secondary:hover {
+  border-color: var(--nique-primary);
+  color: var(--nique-primary);
+  transform: translateY(-1px);
+}
+
+/* Subtle Logo Hover Effect */
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: transform var(--transition-tactile), opacity var(--transition-tactile);
+}
+
+.brand-logo-link .brand-mark-frame {
+  transition: transform var(--transition-tactile), stroke var(--transition-tactile);
+}
+
+.brand-logo-link .brand-wordmark {
+  transition: letter-spacing var(--transition-tactile), color var(--transition-tactile);
+}
+
+.brand-logo-link:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo-link:hover .brand-mark-frame {
+  transform: scale(1.04);
+}
+
+.brand-logo-link:hover .brand-wordmark {
+  letter-spacing: 0.16em;
+  color: var(--nique-primary);
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(16px) scale(0.988);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .scroll-reveal {
+    filter: none;
+    transform: translateY(10px);
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--nique-primary);
+  outline-offset: 3px;
+}
+
+.section-rule {
+  border-top: 1px solid var(--nique-border);
+}

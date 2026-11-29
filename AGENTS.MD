@@ -21,3 +21,8 @@
 - **Go to Top:** Include a "Go to top" button.
 - **Live Opening Hours:** Include an opening hours section that updates live with the current day and whether the business is currently open or closed.
 - **Custom Scrollbar:** Style the scrollbar using the site's visual style and color palette.
+
+# Workflow Rules
+
+- **Commit per completed task:** Make one commit for each finished task. Do not batch unrelated tasks into a single commit, and do not leave finished work uncommitted.
+- **Language:** This file (`AGENTS.MD`) must be written entirely in English.

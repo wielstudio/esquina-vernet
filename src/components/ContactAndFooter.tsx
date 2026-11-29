@@ -5,6 +5,7 @@ import { buildWhatsAppUrl, VENUE_INFO } from '@/lib/site-store';
 import {
   EsquinaVernetLogo,
   InstagramIcon,
+  MailIcon,
   MapPinIcon,
   PhoneIcon,
   WhatsAppIcon,
@@ -70,9 +71,13 @@ export function ContactAndFooter() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                     <PhoneIcon size={17} />
-                    <a href={`tel:+${VENUE_INFO.phoneRaw}`}>
-                      {VENUE_INFO.phoneDisplay}
+                    <a href={`tel:+${VENUE_INFO.landlineRaw}`}>
+                      {VENUE_INFO.landlineDisplay}
                     </a>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                    <MailIcon size={17} />
+                    <a href={`mailto:${VENUE_INFO.email}`}>{VENUE_INFO.email}</a>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                     <InstagramIcon size={17} />
@@ -194,6 +199,24 @@ export function ContactAndFooter() {
                 className="footer-link"
               >
                 WhatsApp
+              </a>
+              <a
+                href={VENUE_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                Facebook
+              </a>
+              <a
+                href={`tel:+${VENUE_INFO.landlineRaw}`}
+                className="footer-link"
+                title={VENUE_INFO.landlineDisplay}
+              >
+                Teléfono {VENUE_INFO.landlineDisplay}
+              </a>
+              <a href={`mailto:${VENUE_INFO.email}`} className="footer-link">
+                {VENUE_INFO.email}
               </a>
               <a
                 href={VENUE_INFO.mapsDirectUrl}

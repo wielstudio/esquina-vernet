@@ -725,7 +725,7 @@ function PromoFiesta() {
             points={Array.from({ length: 32 }, (_, i) => {
               const r = i % 2 === 0 ? 50 : 41;
               const a = (Math.PI * 2 * i) / 32 - Math.PI / 2;
-              return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`;
+              return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`;
             }).join(' ')}
           />
         </svg>
@@ -841,7 +841,7 @@ function CantoBar() {
         <path d="M0 4 Q25 14 50 6 T100 5" fill="none" stroke="#555" strokeWidth="0.4" />
         {bulbs.map((i) => {
           const x = 5 + i * 11;
-          const y = 4 + Math.sin((i / 8) * Math.PI * 2) * 3 + 3;
+          const y = Number((4 + Math.sin((i / 8) * Math.PI * 2) * 3 + 3).toFixed(2));
           return (
             <circle
               key={i}

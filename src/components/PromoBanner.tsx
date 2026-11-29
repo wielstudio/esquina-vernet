@@ -191,20 +191,24 @@ export function PromoBanner() {
           font-family: var(--font-script), Georgia, serif;
           font-weight: 400;
           font-size: clamp(1.5rem, 3.4vw, 2.1rem);
-          color: #fff;
-          text-shadow: 0 0 4px #fff, 0 0 10px var(--accent),
-            0 0 22px var(--accent), 0 0 42px var(--accent);
+          padding-inline: 0.15em;
+          /* Neon tube: pale core + soft, low-alpha halo (no hard blotches) */
+          color: color-mix(in srgb, var(--accent) 22%, #fff);
+          text-shadow: 0 0 1px rgba(255, 255, 255, 0.9),
+            0 0 5px color-mix(in srgb, var(--accent) 70%, transparent),
+            0 0 14px color-mix(in srgb, var(--accent) 40%, transparent),
+            0 0 28px color-mix(in srgb, var(--accent) 18%, transparent);
         }
         .slide-neon .eyebrow {
           color: var(--accent2);
-          text-shadow: 0 0 8px var(--accent2);
         }
         .slide-neon .badge {
           color: var(--accent2);
           border: 2px solid var(--accent2);
           border-radius: 6px;
-          text-shadow: 0 0 8px var(--accent2);
-          box-shadow: 0 0 10px var(--accent2), inset 0 0 8px var(--accent2);
+          text-shadow: 0 0 6px color-mix(in srgb, var(--accent2) 55%, transparent);
+          box-shadow: 0 0 8px color-mix(in srgb, var(--accent2) 45%, transparent),
+            inset 0 0 6px color-mix(in srgb, var(--accent2) 35%, transparent);
         }
         .slide-neon .deco {
           position: absolute;
@@ -228,28 +232,27 @@ export function PromoBanner() {
         }
         @keyframes neon-flicker {
           0%,
-          18%,
-          22%,
-          62%,
-          66%,
+          40%,
+          44%,
           100% {
             opacity: 1;
           }
-          20%,
-          64% {
-            opacity: 0.45;
+          41% {
+            opacity: 0.72;
           }
-          68% {
-            opacity: 0.8;
+          42.5% {
+            opacity: 0.92;
           }
         }
         @keyframes neon-pulse {
           0%,
           100% {
-            box-shadow: 0 0 6px var(--accent2), inset 0 0 4px var(--accent2);
+            box-shadow: 0 0 6px color-mix(in srgb, var(--accent2) 35%, transparent),
+              inset 0 0 4px color-mix(in srgb, var(--accent2) 25%, transparent);
           }
           50% {
-            box-shadow: 0 0 18px var(--accent2), inset 0 0 12px var(--accent2);
+            box-shadow: 0 0 14px color-mix(in srgb, var(--accent2) 55%, transparent),
+              inset 0 0 8px color-mix(in srgb, var(--accent2) 40%, transparent);
           }
         }
         @keyframes neon-drift {

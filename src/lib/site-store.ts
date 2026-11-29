@@ -35,6 +35,8 @@ export interface ReviewItem {
   fuente: 'Google' | 'Instagram';
   texto: string;
   fecha: string;
+  rating?: number;
+  detalle?: string;
 }
 
 export interface FeaturedHighlight {
@@ -83,6 +85,14 @@ export const VENUE_INFO = {
   fullAddress: 'Av. Vernet 101, Parque Chacabuco, Buenos Aires',
   phoneDisplay: '+54 9 11 6408-8664',
   phoneRaw: '5491164088664',
+  googleRating: 4.4,
+  googleReviewCount: 739,
+  facebookRecommendPct: 92,
+  facebookReviewCount: 244,
+  landlineDisplay: '(011) 6408-8664',
+  landlineRaw: '541164088664',
+  email: 'vernetbar@gmail.com',
+  facebookUrl: 'https://www.facebook.com/EsquinaVernet',
   instagramHandle: '@esquinavernet',
   instagramUrl: 'https://www.instagram.com/esquinavernet/',
   mapsEmbedUrl:
@@ -93,7 +103,7 @@ export const VENUE_INFO = {
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   promoBanner:
-    'Av. Vernet 101 · Parque Chacabuco · Gastronomía, barra y noches de Stand Up · Reservas abiertas por WhatsApp',
+    'Gastronomía, barra y noches de Stand Up · Reservas abiertas por WhatsApp',
   promoBannerEnabled: true,
   facadeImageUrl: '',
   menuImageUrl: '',
@@ -284,3 +294,46 @@ export function evaluateOpenStatus(hours: OpeningHourDay[]): {
 
   return { isOpen, today, timeFormatted };
 }
+
+// Reseñas de Google Maps. Las `real-*` son reales; las `mock-*` son placeholders
+// hasta cargar más reseñas reales (reemplazar/borrar).
+export const MOCK_REVIEWS: ReviewItem[] = [
+  {
+    id: 'real-1',
+    autor: 'Val Kravetz',
+    fuente: 'Google',
+    rating: 5,
+    fecha: 'hace 2 meses',
+    detalle: 'Comida 5 · Servicio 5 · Ambiente 5',
+    texto:
+      'Fuimos con amigas a festejar cumples varios. Vivo a dos cuadras, el lugar se llena y la gente se re copa. La atención de 10, desde la mesera, Joel y su novia y Pau la cantante. La hamburguesa abundante y exquisita. Volveremos. Anoche lo dimos todo! Karaoke buena onda y morfi, ¿qué más querés?',
+  },
+  {
+    id: 'real-2',
+    autor: 'Melinita Verde',
+    fuente: 'Google',
+    fecha: 'hace 2 meses',
+    texto:
+      'Fui con amigas por un cumple. La comida riquísima, la animación del show de karaoke muy buena, ni tengo nada malo para decir. Lo súper recomiendo. No es un lugar para bailar por una cuestión de espacio, pero sí para pasar un lindo momento.',
+  },
+  {
+    id: 'real-3',
+    autor: 'Anibal Detoffoli',
+    fuente: 'Google',
+    fecha: 'hace 5 meses',
+    texto:
+      'Una locura la fiesta que se arma en cada cumpleaños. Muchos me lo recomendaban pero no me animaba, ahora no nos sacan más de acá. La comida súper accesible con esos menús fijos de cumples, los tragos son enormes y de calidad. Sin palabras, asombrado por la buena atención y predisposición para ayudarme a organizar; en otros lados fueron muy cortantes, acá me sentí de la familia.',
+  },
+  {
+    id: 'real-4',
+    autor: 'Maria Mañoso',
+    fuente: 'Google',
+    fecha: 'hace 1 semana',
+    texto:
+      'Hermoso lugar. Excelente atención, buena energía. Si querés pasar una linda noche, no dejes de conocer Esquina Vernet. Súper divertido, la pasamos genial. Gracias.',
+  },
+  { id: 'mock-1', autor: 'Martín R.', fuente: 'Google', rating: 4, fecha: 'hace 1 mes', texto: 'Bar de barrio de los de antes, buenos tragos y tapeos para compartir. Volvemos seguro.' },
+  { id: 'mock-2', autor: 'Camila S.', fuente: 'Google', rating: 5, fecha: 'hace 1 mes', texto: 'Las pizzas son enormes y el ambiente es muy cálido. Súper recomendable.' },
+  { id: 'mock-3', autor: 'Nicolás P.', fuente: 'Google', rating: 4, fecha: 'hace 2 meses', texto: 'Noche de stand up muy divertida. La comida llegó rápido y el precio es razonable.' },
+  { id: 'mock-4', autor: 'Sofía G.', fuente: 'Google', rating: 5, fecha: 'hace 3 meses', texto: 'Un lugar con onda en Parque Chacabuco. Los mozos son amables y la barra, increíble.' },
+];

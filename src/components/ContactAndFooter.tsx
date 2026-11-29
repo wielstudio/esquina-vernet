@@ -3,7 +3,6 @@
 import React from 'react';
 import { buildWhatsAppUrl, VENUE_INFO } from '@/lib/site-store';
 import {
-  EsquinaVernetLogo,
   InstagramIcon,
   MailIcon,
   MapPinIcon,
@@ -145,8 +144,25 @@ export function ContactAndFooter() {
         <div className="container">
           <div className="footer-top">
             <div>
-              <a href="#inicio" aria-label="Volver al inicio">
-                <EsquinaVernetLogo compact />
+              <a
+                href="#inicio"
+                aria-label="Volver al inicio"
+                className="footer-logos"
+              >
+                <img
+                  src="/logos/esquina-vernet-street.svg"
+                  alt="Esquina Vernet · Canto bar, cena show, stand up"
+                  className="footer-logo footer-logo-street"
+                  width={220}
+                  height={154}
+                />
+                <img
+                  src="/logos/esquina-vernet-classic.svg"
+                  alt="Esquina Vernet Bar"
+                  className="footer-logo footer-logo-classic"
+                  width={220}
+                  height={154}
+                />
               </a>
               <p
                 className="font-mono-program"
@@ -286,6 +302,24 @@ export function ContactAndFooter() {
           }
           .footer-link:hover {
             color: var(--accent-sodium);
+          }
+          .footer-logos {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+          }
+          .footer-logo {
+            display: block;
+            width: clamp(150px, 18vw, 220px);
+            height: auto;
+            opacity: 0.92;
+            transition: opacity var(--transition-tactile),
+              filter var(--transition-tactile);
+          }
+          .footer-logo:hover {
+            opacity: 1;
+            filter: drop-shadow(0 0 14px rgba(250, 206, 141, 0.35));
           }
         `}</style>
       </footer>

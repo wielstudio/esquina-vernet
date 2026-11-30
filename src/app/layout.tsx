@@ -65,6 +65,7 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap"
+          crossOrigin="anonymous"
         />
       </head>
       <body>

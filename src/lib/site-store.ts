@@ -214,6 +214,9 @@ export function saveSiteConfig(config: SiteConfig): void {
   }
 }
 
+export const RESERVE_MESSAGE =
+  'Hola Esquina Vernet, quiero reservar una mesa.';
+
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${VENUE_INFO.phoneRaw}?text=${encodeURIComponent(message)}`;
 }

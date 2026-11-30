@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { buildWhatsAppUrl, RESERVE_MESSAGE } from '@/lib/site-store';
 import { HeroShowcase } from './HeroShowcase';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -62,7 +63,12 @@ export function Hero({ facadeImageUrl }: HeroProps) {
             </p>
 
             <div className="nique-hero-actions">
-              <a href="#reservas" className="btn-editorial-primary">
+              <a
+                href={buildWhatsAppUrl(RESERVE_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-editorial-primary"
+              >
                 Reservar mesa
               </a>
               <a href="#shows" className="btn-editorial-secondary">

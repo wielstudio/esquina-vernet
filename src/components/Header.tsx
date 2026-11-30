@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import {
+  buildWhatsAppUrl,
   evaluateOpenStatus,
+  RESERVE_MESSAGE,
   VENUE_INFO,
   type OpeningHourDay,
 } from '@/lib/site-store';
@@ -162,7 +164,9 @@ export function Header({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <a
-              href="#reservas"
+              href={buildWhatsAppUrl(RESERVE_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-editorial-primary header-cta"
               style={{
                 padding: '0.55rem 1.15rem',

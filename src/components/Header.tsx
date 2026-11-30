@@ -88,7 +88,7 @@ export function Header({
               color: 'var(--nique-primary)',
             }}
           >
-            <span>
+            <span className="topbar-address">
               {VENUE_INFO.address} · {VENUE_INFO.neighborhood}
               {promoBannerEnabled && promoBanner.trim().length > 0 && (
                 <> · {promoBanner}</>
@@ -140,7 +140,7 @@ export function Header({
             gap: '1rem',
           }}
         >
-          <a href="#inicio" aria-label="Esquina Vernet - Inicio">
+          <a href="#inicio" aria-label="Esquina Vernet - Inicio" className="header-logo">
             <EsquinaVernetLogo compact />
           </a>
 
@@ -163,14 +163,15 @@ export function Header({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <a
               href="#reservas"
-              className="btn-editorial-primary"
+              className="btn-editorial-primary header-cta"
               style={{
                 padding: '0.55rem 1.15rem',
                 fontSize: '0.78rem',
                 letterSpacing: '0.75px',
+                whiteSpace: 'nowrap',
               }}
             >
-              Reservar mesa
+              Reservar<span className="cta-long"> mesa</span>
             </a>
 
             <button
@@ -235,6 +236,34 @@ export function Header({
       <style jsx>{`
         .desktop-nav {
           display: none;
+        }
+        .header-logo {
+          flex: 0 1 auto;
+          min-width: 0;
+        }
+        .header-logo :global(svg) {
+          display: block;
+          max-width: 100%;
+          height: auto;
+        }
+        @media (max-width: 639px) {
+          .topbar-address {
+            display: none;
+          }
+          .header-logo :global(svg) {
+            width: 150px;
+          }
+          .cta-long {
+            display: none;
+          }
+          :global(.header-cta) {
+            padding: 0.5rem 0.95rem !important;
+          }
+        }
+        @media (max-width: 1180px) and (min-width: 900px) {
+          .nav-tagline {
+            display: none !important;
+          }
         }
         .nav-link {
           border-radius: 500px;

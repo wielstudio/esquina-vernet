@@ -164,8 +164,8 @@ export function ContactAndFooter() {
         }}
       >
         <div className="container">
-          <div className="footer-top">
-            <div>
+          <div className="footer-grid">
+            <div className="footer-brand">
               <a
                 href="#inicio"
                 aria-label="Volver al inicio"
@@ -179,102 +179,54 @@ export function ContactAndFooter() {
                   height={141}
                 />
               </a>
-              <p
-                className="font-mono-program"
-                style={{
-                  marginTop: '0.9rem',
-                  fontSize: '0.76rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink-ash)',
-                }}
-              >
-                Av. Vernet 101 · Parque Chacabuco · Buenos Aires
-              </p>
-              <p
-                style={{
-                  marginTop: '0.4rem',
-                  fontSize: '0.88rem',
-                  color: 'var(--accent-brass)',
-                }}
-              >
+              <p className="footer-tagline">
                 Gastronomía, barra y escenario en una misma esquina.
               </p>
             </div>
 
-            <nav
-              aria-label="Enlaces del pie de página"
-              className="font-mono-program"
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '1.5rem',
-                fontSize: '0.75rem',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'var(--ink-ash)',
-              }}
-            >
-              <a
-                href={VENUE_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                <InstagramIcon size={15} />
+            <nav aria-label="Redes sociales" className="footer-col">
+              <h3 className="footer-heading">Redes</h3>
+              <a href={VENUE_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <InstagramIcon size={16} />
                 Instagram
               </a>
-              <a
-                href={VENUE_INFO.tiktokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                <TikTokIcon size={15} />
+              <a href={VENUE_INFO.tiktokUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <TikTokIcon size={16} />
                 TikTok
               </a>
-              <a
-                href={VENUE_INFO.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                <FacebookIcon size={15} />
+              <a href={VENUE_INFO.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <FacebookIcon size={16} />
                 Facebook
               </a>
-              <a
-                href={whatsappGeneral}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                <WhatsAppIcon size={15} />
+              <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <WhatsAppIcon size={16} />
                 WhatsApp
               </a>
-              <a
-                href={`tel:+${VENUE_INFO.landlineRaw}`}
-                className="footer-link"
-                title={VENUE_INFO.landlineDisplay}
-              >
-                <PhoneIcon size={15} />
+            </nav>
+
+            <div className="footer-col">
+              <h3 className="footer-heading">Contacto</h3>
+              <a href={`tel:+${VENUE_INFO.landlineRaw}`} className="footer-link">
+                <PhoneIcon size={16} />
                 {VENUE_INFO.landlineDisplay}
               </a>
               <a href={`mailto:${VENUE_INFO.email}`} className="footer-link">
-                <MailIcon size={15} />
+                <MailIcon size={16} />
                 {VENUE_INFO.email}
               </a>
-              <a
-                href={VENUE_INFO.mapsDirectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                <MapPinIcon size={15} />
-                Mapa
+              <a href={VENUE_INFO.mapsDirectUrl} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <MapPinIcon size={16} />
+                Av. Vernet 101, Parque Chacabuco
               </a>
-              <a href="/admin" className="footer-link">
-                Admin
-              </a>
+            </div>
+
+            <nav aria-label="Secciones del sitio" className="footer-col">
+              <h3 className="footer-heading">Sitio</h3>
+              <a href="#promos" className="footer-link">Promos</a>
+              <a href="#carta" className="footer-link">Carta</a>
+              <a href="#shows" className="footer-link">Shows</a>
+              <a href="#reservas" className="footer-link">Reservas</a>
+              <a href={asset('/admin/')} className="footer-link">Admin</a>
             </nav>
           </div>
 
@@ -301,17 +253,48 @@ export function ContactAndFooter() {
         </div>
 
         <style jsx>{`
-          .footer-top {
+          .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+          }
+          @media (min-width: 640px) {
+            .footer-grid {
+              grid-template-columns: repeat(3, 1fr);
+            }
+            .footer-brand {
+              grid-column: 1 / -1;
+            }
+          }
+          @media (min-width: 1000px) {
+            .footer-grid {
+              grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+              gap: 3rem;
+            }
+            .footer-brand {
+              grid-column: auto;
+            }
+          }
+          .footer-tagline {
+            margin-top: 0.9rem;
+            max-width: 30ch;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--accent-brass);
+          }
+          .footer-col {
             display: flex;
             flex-direction: column;
-            gap: 1.75rem;
-            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.7rem;
+            font-size: 0.92rem;
+            color: var(--ink-ash);
           }
-          @media (min-width: 768px) {
-            .footer-top {
-              flex-direction: row;
-              align-items: flex-end;
-            }
+          .footer-heading {
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink-cream);
           }
           .footer-link {
             display: inline-flex;

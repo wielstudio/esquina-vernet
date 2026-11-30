@@ -223,7 +223,7 @@ export function ContactAndFooter() {
             <nav aria-label="Secciones del sitio" className="footer-col">
               <h3 className="footer-heading">Sitio</h3>
               <a href="#promos" className="footer-link">Promos</a>
-              <a href="#carta" className="footer-link">Carta</a>
+              <a href={asset('/carta/')} className="footer-link">Menú</a>
               <a href="#shows" className="footer-link">Shows</a>
               <a href="#reservas" className="footer-link">Reservas</a>
               <a href={asset('/admin/')} className="footer-link">Admin</a>

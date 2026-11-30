@@ -8,6 +8,7 @@ import {
   VENUE_INFO,
   type OpeningHourDay,
 } from '@/lib/site-store';
+import { asset } from '@/lib/asset';
 import { CloseIcon, EsquinaVernetLogo, MenuIcon } from './Icons';
 import { PromoBanner } from './PromoBanner';
 
@@ -17,18 +18,21 @@ interface HeaderProps {
   openingHours: OpeningHourDay[];
 }
 
+// Section links point at the home page so they also work from /carta.
+const home = (hash: string) => `${asset('/')}${hash}`;
+
 const NAV_LINKS = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Promos', href: '#promos' },
-  { label: 'Carta', href: '#carta' },
-  { label: 'Shows', href: '#shows' },
-  { label: 'Reservas', href: '#reservas' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Inicio', href: home('#inicio') },
+  { label: 'Promos', href: home('#promos') },
+  { label: 'Menú', href: asset('/carta/') },
+  { label: 'Shows', href: home('#shows') },
+  { label: 'Reservas', href: home('#reservas') },
+  { label: 'Contacto', href: home('#contacto') },
 ];
 
 const HIGHLIGHT_LINKS = [
-  { label: 'Stand up', href: '#shows' },
-  { label: 'Karaoke', href: '#promos' },
+  { label: 'Stand up', href: home('#shows') },
+  { label: 'Karaoke', href: home('#promos') },
 ];
 
 export function Header({
@@ -142,7 +146,7 @@ export function Header({
             gap: '1rem',
           }}
         >
-          <a href="#inicio" aria-label="Esquina Vernet - Inicio" className="header-logo">
+          <a href={home('#inicio')} aria-label="Esquina Vernet - Inicio" className="header-logo">
             <EsquinaVernetLogo compact />
           </a>
 

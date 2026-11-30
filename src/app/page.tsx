@@ -6,7 +6,6 @@ import { ContactAndFooter } from '@/components/ContactAndFooter';
 import { FloatingUtilities } from '@/components/FloatingUtilities';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { MenuSection } from '@/components/MenuSection';
 import { ProductsCarousel } from '@/components/ProductsCarousel';
 import { PromosCarousel } from '@/components/PromosCarousel';
 import { ReservationsSection } from '@/components/ReservationsSection';
@@ -102,10 +101,6 @@ export default function HomePage() {
           onReserveShow={handleReserveShow}
         />
 
-        <MenuSection
-          menuImageUrl={config.menuImageUrl}
-          menuPageUrls={config.menuPageUrls}
-        />
 
         <ReviewsSection reviews={config.reviews} />
 

@@ -3,7 +3,9 @@
 import React from 'react';
 import { buildWhatsAppUrl, VENUE_INFO } from '@/lib/site-store';
 import {
+  FacebookIcon,
   InstagramIcon,
+  TikTokIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -221,15 +223,17 @@ export function ContactAndFooter() {
                 rel="noopener noreferrer"
                 className="footer-link"
               >
+                <InstagramIcon size={15} />
                 Instagram
               </a>
               <a
-                href={whatsappGeneral}
+                href={VENUE_INFO.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-link"
               >
-                WhatsApp
+                <TikTokIcon size={15} />
+                TikTok
               </a>
               <a
                 href={VENUE_INFO.facebookUrl}
@@ -237,16 +241,28 @@ export function ContactAndFooter() {
                 rel="noopener noreferrer"
                 className="footer-link"
               >
+                <FacebookIcon size={15} />
                 Facebook
+              </a>
+              <a
+                href={whatsappGeneral}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                <WhatsAppIcon size={15} />
+                WhatsApp
               </a>
               <a
                 href={`tel:+${VENUE_INFO.landlineRaw}`}
                 className="footer-link"
                 title={VENUE_INFO.landlineDisplay}
               >
-                Teléfono {VENUE_INFO.landlineDisplay}
+                <PhoneIcon size={15} />
+                {VENUE_INFO.landlineDisplay}
               </a>
               <a href={`mailto:${VENUE_INFO.email}`} className="footer-link">
+                <MailIcon size={15} />
                 {VENUE_INFO.email}
               </a>
               <a
@@ -255,6 +271,7 @@ export function ContactAndFooter() {
                 rel="noopener noreferrer"
                 className="footer-link"
               >
+                <MapPinIcon size={15} />
                 Mapa
               </a>
               <a href="/admin" className="footer-link">
@@ -297,6 +314,12 @@ export function ContactAndFooter() {
               flex-direction: row;
               align-items: flex-end;
             }
+          }
+          .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: color var(--transition-tactile);
           }
           .footer-link:hover {
             color: var(--accent-sodium);

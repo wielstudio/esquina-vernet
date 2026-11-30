@@ -95,6 +95,8 @@ export const VENUE_INFO = {
   facebookUrl: 'https://www.facebook.com/EsquinaVernet',
   instagramHandle: '@esquinavernet',
   instagramUrl: 'https://www.instagram.com/esquinavernet/',
+  // Placeholder: confirm the venue's real TikTok handle.
+  tiktokUrl: 'https://www.tiktok.com/@esquinavernet',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Av.+Vernet+101,+Parque+Chacabuco,+Buenos+Aires&output=embed',
   mapsDirectUrl:

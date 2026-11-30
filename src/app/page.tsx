@@ -86,10 +86,7 @@ export default function HomePage() {
       />
 
       <main>
-        <Hero
-          facadeImageUrl={config.facadeImageUrl}
-          venueGalleryUrls={config.venueGalleryUrls}
-        />
+        <Hero facadeImageUrl={config.facadeImageUrl} />
 
         <BrandProposition
           highlights={config.highlights}
@@ -102,7 +99,6 @@ export default function HomePage() {
 
         <StandUpSection
           events={config.events}
-          stageGalleryUrls={config.stageGalleryUrls}
           onReserveShow={handleReserveShow}
         />
 

@@ -3,46 +3,17 @@
 import React from 'react';
 import { buildWhatsAppUrl, type StandUpEvent } from '@/lib/site-store';
 import { InstagramIcon, WhatsAppIcon } from './Icons';
-import {
-  InfiniteFrameCarousel,
-  type CarouselFrameItem,
-} from './InfiniteFrameCarousel';
 import { ScrollReveal } from './ScrollReveal';
 
 interface StandUpSectionProps {
   events: StandUpEvent[];
-  stageGalleryUrls?: string[];
   onReserveShow: (showTitle: string, fecha: string) => void;
 }
 
-const DEFAULT_STAGE_FRAMES: CarouselFrameItem[] = [
-  { id: 'sf-1', label: 'Noche de Stand Up', tag: 'Archivo visual', aspectRatio: '3/4' },
-  { id: 'sf-2', label: 'Escenario Vernet', tag: 'Imagen del local', aspectRatio: '3/4' },
-  { id: 'sf-3', label: 'Cena show', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-  { id: 'sf-4', label: 'Fechas especiales', tag: 'Archivo visual', aspectRatio: '3/4' },
-  { id: 'sf-5', label: 'Afiche de ciclo', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-];
-
-export function StandUpSection({
-  events,
-  stageGalleryUrls = [],
-  onReserveShow,
-}: StandUpSectionProps) {
+export function StandUpSection({ events, onReserveShow }: StandUpSectionProps) {
   const producerWhatsApp = buildWhatsAppUrl(
     'Hola Esquina Vernet, quiero traer una propuesta de show / stand up.'
   );
-
-  const stageItems: CarouselFrameItem[] =
-    stageGalleryUrls.length > 0
-      ? stageGalleryUrls.map((url, idx) => ({
-          id: `sg-${idx}`,
-          label: `Escenario · ${idx + 1}`,
-          tag: 'Archivo visual',
-          aspectRatio: '3/4',
-          imageUrl: url,
-          alt: `Registro de escenario en Esquina Vernet ${idx + 1}`,
-        }))
-      : DEFAULT_STAGE_FRAMES;
 
   return (
     <section
@@ -253,28 +224,6 @@ export function StandUpSection({
             </a>
           </div>
         </ScrollReveal>
-      </div>
-
-      {/* Poster-like Event / Stand-Up Gallery Carousel */}
-      <div style={{ marginTop: '3.25rem' }}>
-        <div
-          className="container font-mono-program"
-          style={{
-            marginBottom: '0.9rem',
-            fontSize: '0.68rem',
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: 'var(--ink-dim)',
-          }}
-        >
-          Muro de afiches · Escenario
-        </div>
-        <InfiniteFrameCarousel
-          items={stageItems}
-          ariaLabel="Galería de escenario y afiches de Esquina Vernet"
-          durationSeconds={74}
-          cardWidth="clamp(210px, 20vw, 280px)"
-        />
       </div>
 
       <style jsx>{`

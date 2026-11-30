@@ -3,23 +3,12 @@
 import React, { useState } from 'react';
 import { buildWhatsAppUrl } from '@/lib/site-store';
 import { CloseIcon, WhatsAppIcon } from './Icons';
-import {
-  InfiniteFrameCarousel,
-  type CarouselFrameItem,
-} from './InfiniteFrameCarousel';
 import { ScrollReveal } from './ScrollReveal';
 
 interface MenuSectionProps {
   menuImageUrl?: string;
   menuPageUrls?: string[];
 }
-
-const DEFAULT_MENU_FRAMES: CarouselFrameItem[] = [
-  { id: 'mf-1', label: 'Pizzas y entradas', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-  { id: 'mf-2', label: 'Burgers y tapeos', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-  { id: 'mf-3', label: 'Barra y tragos', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-  { id: 'mf-4', label: 'Cervezas y vinos', tag: 'Imagen próximamente', aspectRatio: '3/4' },
-];
 
 export function MenuSection({
   menuImageUrl,
@@ -34,17 +23,6 @@ export function MenuSection({
   const whatsappMenuUrl = buildWhatsAppUrl(
     'Hola Esquina Vernet, quiero consultar el menú vigente.'
   );
-
-  const carouselItems: CarouselFrameItem[] = hasRealMenu
-    ? allMenuPages.map((url, idx) => ({
-        id: `mp-${idx}`,
-        label: `Página ${idx + 1}`,
-        tag: 'Archivo visual',
-        aspectRatio: '3/4',
-        imageUrl: url,
-        alt: `Página ${idx + 1} de la carta de Esquina Vernet`,
-      }))
-    : DEFAULT_MENU_FRAMES;
 
   return (
     <section
@@ -210,19 +188,6 @@ export function MenuSection({
             </div>
           </div>
         </ScrollReveal>
-      </div>
-
-      {/* Menu Pages Continuous Carousel */}
-      <div style={{ marginTop: '3rem' }}>
-        <InfiniteFrameCarousel
-          items={carouselItems}
-          ariaLabel="Páginas de la carta de Esquina Vernet"
-          durationSeconds={78}
-          cardWidth="clamp(200px, 19vw, 260px)"
-          onImageClick={(item) => {
-            if (item.imageUrl) setModalImage(item.imageUrl);
-          }}
-        />
       </div>
 
       {/* Enlarged Modal Viewer for Real Menu */}

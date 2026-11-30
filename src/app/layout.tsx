@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Allura, Anton, Plus_Jakarta_Sans } from 'next/font/google';
 import StyledJsxRegistry from './StyledJsxRegistry';
+import { Analytics } from '@/components/Analytics';
+import { restaurantJsonLd } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site-url';
 import './globals.css';
 
 const allura = Allura({
@@ -25,6 +28,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: 'Esquina Vernet | Bar en Parque Chacabuco, Gastronomía y Stand Up',
   description:
     'Esquina Vernet en Av. Vernet 101, Parque Chacabuco, Buenos Aires. Bar de barrio, pizzas, hamburguesas, tapeos, barra de tragos y noches de stand up y cena show.',
@@ -67,9 +71,15 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap"
           crossOrigin="anonymous"
         />
+        <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms.txt`} title="llms.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()) }}
+        />
       </head>
       <body>
         <StyledJsxRegistry>{children}</StyledJsxRegistry>
+        <Analytics />
       </body>
     </html>
   );

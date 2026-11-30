@@ -1,5 +1,3 @@
-'use client';
-
 export type EventStatus = 'Próximamente' | 'Últimos lugares' | 'Agotado';
 
 export interface StandUpEvent {

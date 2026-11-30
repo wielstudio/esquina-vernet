@@ -80,15 +80,6 @@ export function PromoBanner() {
         ))}
       </div>
 
-      {!paused && (
-        <span
-          key={index}
-          className="progress"
-          aria-hidden="true"
-          style={{ animationDuration: `${ROTATE_MS}ms` }}
-        />
-      )}
-
       <style jsx>{`
         .promo-banner {
           position: relative;
@@ -414,32 +405,9 @@ export function PromoBanner() {
         .dot.is-active {
           background: #fff;
         }
-        .progress {
-          position: absolute;
-          left: 0;
-          bottom: 0;
-          z-index: 3;
-          height: 3px;
-          width: 100%;
-          background: rgba(255, 255, 255, 0.85);
-          transform-origin: left center;
-          animation-name: banner-progress;
-          animation-timing-function: linear;
-          animation-fill-mode: forwards;
-        }
-        @keyframes banner-progress {
-          from {
-            transform: scaleX(0);
-          }
-          to {
-            transform: scaleX(1);
-          }
-        }
-
         @media (prefers-reduced-motion: reduce) {
           .slide,
-          .slide *,
-          .progress {
+          .slide * {
             animation: none !important;
           }
           .slide {

@@ -132,6 +132,28 @@ export function ContactAndFooter() {
             </div>
           </ScrollReveal>
         </div>
+
+        <style jsx>{`
+          .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: stretch;
+          }
+          @media (min-width: 900px) {
+            .contact-grid {
+              grid-template-columns: 0.95fr 1.15fr;
+              gap: 3.5rem;
+            }
+          }
+          .map-wrapper {
+            display: flex;
+            min-height: 380px;
+            padding: 0.5rem;
+            background: var(--paper-charcoal);
+            border: 1px solid var(--rule-hairline);
+          }
+        `}</style>
       </section>
 
       <footer
@@ -264,23 +286,6 @@ export function ContactAndFooter() {
         </div>
 
         <style jsx>{`
-          .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-            align-items: center;
-          }
-          @media (min-width: 900px) {
-            .contact-grid {
-              grid-template-columns: 0.95fr 1.15fr;
-              gap: 3.5rem;
-            }
-          }
-          .map-wrapper {
-            padding: 0.5rem;
-            background: var(--paper-charcoal);
-            border: 1px solid var(--rule-hairline);
-          }
           .footer-top {
             display: flex;
             flex-direction: column;

@@ -33,9 +33,6 @@ export function ContactAndFooter() {
           <ScrollReveal>
             <div className="contact-grid">
               <div>
-                <span className="program-stamp" style={{ marginBottom: '0.95rem' }}>
-                  05 · Ubicación
-                </span>
                 <h2
                   className="font-display"
                   style={{

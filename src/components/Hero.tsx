@@ -163,7 +163,7 @@ export function Hero({ facadeImageUrl }: HeroProps) {
             text-align: left;
           }
           .nique-hero-center :global(.nique-hero-showcase) {
-            flex: 0 0 min(46%, 560px);
+            flex: 0 0 min(40%, 480px);
             max-width: none;
           }
           .nique-hero-logo {

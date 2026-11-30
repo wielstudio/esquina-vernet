@@ -66,10 +66,6 @@ export function HeroShowcase() {
             )}
           </div>
         ))}
-        <span className="caption font-mono-program" aria-live="polite">
-          {SLIDES[active].kind === 'promo' ? 'Promo · ' : ''}
-          {SLIDES[active].caption}
-        </span>
       </div>
 
       <div className="dots" role="tablist" aria-label="Elegir imagen">
@@ -102,13 +98,11 @@ export function HeroShowcase() {
           position: absolute;
           inset: 0;
           opacity: 0;
-          transform: scale(1.04);
-          transition: opacity 900ms ease, transform 4.5s ease-out;
+          transition: opacity 900ms ease;
           pointer-events: none;
         }
         .slide.is-active {
           opacity: 1;
-          transform: scale(1);
           pointer-events: auto;
         }
         .slide img {
@@ -120,42 +114,6 @@ export function HeroShowcase() {
         .slide :global(.art) {
           width: 100%;
           height: 100%;
-        }
-        @media (min-width: 1000px) {
-          .stage {
-            aspect-ratio: 1 / 1;
-          }
-          .slide-promo {
-            display: flex;
-            justify-content: center;
-            background: radial-gradient(
-              circle at 50% 40%,
-              rgba(250, 206, 141, 0.12),
-              #0b0b0b 70%
-            );
-          }
-          .slide-promo :global(.art) {
-            width: auto;
-            aspect-ratio: 4 / 5;
-          }
-        }
-        .caption {
-          position: absolute;
-          left: 0.8rem;
-          bottom: 0.8rem;
-          z-index: 2;
-          max-width: calc(100% - 1.6rem);
-          padding: 0.3rem 0.7rem;
-          font-size: 0.66rem;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: var(--ink-cream, #fff);
-          background: rgba(5, 5, 5, 0.72);
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          border-radius: 999px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
         .dots {
           display: flex;

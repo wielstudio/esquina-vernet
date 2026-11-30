@@ -1,5 +1,6 @@
 'use client';
 
+import { asset } from '@/lib/asset';
 import React, { useEffect, useState } from 'react';
 import { PROMOS, type PromoArtId } from '@/lib/promos';
 import { PromoArt } from './PromoArt';
@@ -15,13 +16,13 @@ const promo = (id: PromoArtId): Slide => {
 
 // Venue photos interleaved with current promo artwork.
 const SLIDES: Slide[] = [
-  { kind: 'photo', src: '/venue/esquina.webp', alt: 'La esquina de Av. Vernet 101 de noche', caption: 'La esquina · Av. Vernet 101' },
+  { kind: 'photo', src: asset('/venue/esquina.webp'), alt: 'La esquina de Av. Vernet 101 de noche', caption: 'La esquina · Av. Vernet 101' },
   promo('promo-fiesta'),
-  { kind: 'photo', src: '/venue/barra.webp', alt: 'La barra de Esquina Vernet', caption: 'La barra' },
+  { kind: 'photo', src: asset('/venue/barra.webp'), alt: 'La barra de Esquina Vernet', caption: 'La barra' },
   promo('stand-up'),
-  { kind: 'photo', src: '/products/pizza-fugazzeta.webp', alt: 'Pizza fugazzeta recién salida del horno', caption: 'Pizzas a la piedra' },
+  { kind: 'photo', src: asset('/products/pizza-fugazzeta.webp'), alt: 'Pizza fugazzeta recién salida del horno', caption: 'Pizzas a la piedra' },
   promo('cumple-karaoke'),
-  { kind: 'photo', src: '/products/burgers-gratinadas.webp', alt: 'Burgers gratinadas con papas', caption: 'Burgers de la casa' },
+  { kind: 'photo', src: asset('/products/burgers-gratinadas.webp'), alt: 'Burgers gratinadas con papas', caption: 'Burgers de la casa' },
   promo('delivery-burgers'),
 ];
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { asset } from '@/lib/asset';
 import React, { useState } from 'react';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -11,18 +12,18 @@ interface Product {
 }
 
 const PRODUCTS: Product[] = [
-  { id: 'pizza-rucula', image: '/products/pizza-rucula.webp', name: 'Pizza con rúcula y jamón', category: 'Pizzas' },
-  { id: 'burger-papas', image: '/products/burger-papas.webp', name: 'Burger gratinada con papas', category: 'Hamburguesas' },
-  { id: 'pizza-muzzarella', image: '/products/pizza-muzzarella.webp', name: 'Pizza de muzzarella', category: 'Pizzas' },
-  { id: 'papas-bowls', image: '/products/papas-bowls.webp', name: 'Bowls de papas', category: 'Para compartir' },
-  { id: 'pizza-napolitana', image: '/products/pizza-napolitana.webp', name: 'Pizza napolitana', category: 'Pizzas' },
-  { id: 'burger-bastones', image: '/products/burger-bastones.webp', name: 'Burger con bastoncitos de muzzarella', category: 'Hamburguesas' },
-  { id: 'milapizza', image: '/products/milapizza.webp', name: 'Milapizza con papas', category: 'Para compartir' },
-  { id: 'pizza-tomate', image: '/products/pizza-tomate.webp', name: 'Pizza de tomate fresco', category: 'Pizzas' },
-  { id: 'burgers-gratinadas', image: '/products/burgers-gratinadas.webp', name: 'Burgers gratinadas', category: 'Hamburguesas' },
-  { id: 'pizza-fugazzeta', image: '/products/pizza-fugazzeta.webp', name: 'Pizza con aceitunas', category: 'Pizzas' },
-  { id: 'pizza-salame', image: '/products/pizza-salame.webp', name: 'Pizza de salame', category: 'Pizzas' },
-  { id: 'postre-frutos-rojos', image: '/products/postre-frutos-rojos.webp', name: 'Postre de frutos rojos', category: 'Postres' },
+  { id: 'pizza-rucula', image: asset('/products/pizza-rucula.webp'), name: 'Pizza con rúcula y jamón', category: 'Pizzas' },
+  { id: 'burger-papas', image: asset('/products/burger-papas.webp'), name: 'Burger gratinada con papas', category: 'Hamburguesas' },
+  { id: 'pizza-muzzarella', image: asset('/products/pizza-muzzarella.webp'), name: 'Pizza de muzzarella', category: 'Pizzas' },
+  { id: 'papas-bowls', image: asset('/products/papas-bowls.webp'), name: 'Bowls de papas', category: 'Para compartir' },
+  { id: 'pizza-napolitana', image: asset('/products/pizza-napolitana.webp'), name: 'Pizza napolitana', category: 'Pizzas' },
+  { id: 'burger-bastones', image: asset('/products/burger-bastones.webp'), name: 'Burger con bastoncitos de muzzarella', category: 'Hamburguesas' },
+  { id: 'milapizza', image: asset('/products/milapizza.webp'), name: 'Milapizza con papas', category: 'Para compartir' },
+  { id: 'pizza-tomate', image: asset('/products/pizza-tomate.webp'), name: 'Pizza de tomate fresco', category: 'Pizzas' },
+  { id: 'burgers-gratinadas', image: asset('/products/burgers-gratinadas.webp'), name: 'Burgers gratinadas', category: 'Hamburguesas' },
+  { id: 'pizza-fugazzeta', image: asset('/products/pizza-fugazzeta.webp'), name: 'Pizza con aceitunas', category: 'Pizzas' },
+  { id: 'pizza-salame', image: asset('/products/pizza-salame.webp'), name: 'Pizza de salame', category: 'Pizzas' },
+  { id: 'postre-frutos-rojos', image: asset('/products/postre-frutos-rojos.webp'), name: 'Postre de frutos rojos', category: 'Postres' },
 ];
 
 /** Slow, automatic, seamless marquee of pizzas, burgers and more. */

@@ -1,5 +1,6 @@
 'use client';
 
+import { asset } from '@/lib/asset';
 import React from 'react';
 import { buildWhatsAppUrl, RESERVE_MESSAGE } from '@/lib/site-store';
 import { HeroShowcase } from './HeroShowcase';
@@ -23,7 +24,11 @@ export function Hero({ facadeImageUrl }: HeroProps) {
       {/* Nique Signature Full-Screen Atmospheric Hero */}
       {/* INTERNAL NOTE: Replace architectural stage with the verified nighttime facade photograph of Esquina Vernet (Av. Vernet 101). */}
       <div className="nique-hero-canvas">
-        <div className="nique-hero-bg" aria-hidden="true" />
+        <div
+          className="nique-hero-bg"
+          aria-hidden="true"
+          style={{ backgroundImage: `url('${asset('/background.svg')}')` }}
+        />
         {hasRealPhoto ? (
           <>
             <img
@@ -47,7 +52,7 @@ export function Hero({ facadeImageUrl }: HeroProps) {
         <div className="nique-hero-center">
           <ScrollReveal className="nique-hero-copy">
             <img
-              src="/logos/esquina-vernet-classic.svg"
+              src={asset('/logos/esquina-vernet-classic.svg')}
               alt="Esquina Vernet Bar"
               className="nique-hero-logo"
               width={520}
@@ -105,7 +110,6 @@ export function Hero({ facadeImageUrl }: HeroProps) {
         .nique-hero-bg {
           position: absolute;
           inset: 0;
-          background-image: url('/background.svg');
           background-size: cover;
           background-position: 70% center;
           background-repeat: no-repeat;

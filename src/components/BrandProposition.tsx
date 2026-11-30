@@ -1,5 +1,6 @@
 'use client';
 
+import { asset } from '@/lib/asset';
 import React from 'react';
 import { buildWhatsAppUrl, type FeaturedHighlight } from '@/lib/site-store';
 import { WhatsAppIcon } from './Icons';
@@ -20,7 +21,7 @@ const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
     label: 'La barra',
     tag: 'Imagen del local',
     aspectRatio: '4/5',
-    imageUrl: '/venue/barra.webp',
+    imageUrl: asset('/venue/barra.webp'),
     alt: 'La barra de Esquina Vernet con luces de neón',
   },
   {
@@ -28,7 +29,7 @@ const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
     label: 'Pizzas al horno',
     tag: 'Imagen del local',
     aspectRatio: '4/5',
-    imageUrl: '/products/pizza-muzzarella.webp',
+    imageUrl: asset('/products/pizza-muzzarella.webp'),
     alt: 'Pizza de muzzarella al horno',
   },
   {
@@ -36,7 +37,7 @@ const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
     label: 'La esquina de Vernet',
     tag: 'Imagen del local',
     aspectRatio: '4/5',
-    imageUrl: '/venue/esquina.webp',
+    imageUrl: asset('/venue/esquina.webp'),
     alt: 'Fachada de Esquina Vernet de noche, con guirnaldas de luces',
   },
   {
@@ -44,7 +45,7 @@ const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
     label: 'Burgers de la casa',
     tag: 'Imagen del local',
     aspectRatio: '4/5',
-    imageUrl: '/products/burger-papas.webp',
+    imageUrl: asset('/products/burger-papas.webp'),
     alt: 'Hamburguesa de la casa con papas',
   },
   {
@@ -52,7 +53,7 @@ const DEFAULT_KITCHEN_FRAMES: CarouselFrameItem[] = [
     label: 'Tapeos para la mesa',
     tag: 'Imagen del local',
     aspectRatio: '4/5',
-    imageUrl: '/products/papas-bowls.webp',
+    imageUrl: asset('/products/papas-bowls.webp'),
     alt: 'Bowls de papas para compartir',
   },
 ];

@@ -1,5 +1,6 @@
 'use client';
 
+import { asset } from '@/lib/asset';
 import React from 'react';
 import { buildWhatsAppUrl, VENUE_INFO } from '@/lib/site-store';
 import {
@@ -174,7 +175,7 @@ export function ContactAndFooter() {
                 className="footer-logos"
               >
                 <img
-                  src="/logos/esquina-vernet-show.svg"
+                  src={asset('/logos/esquina-vernet-show.svg')}
                   alt="Esquina Vernet · Canto bar, cena show, stand up"
                   className="footer-logo"
                   width={260}

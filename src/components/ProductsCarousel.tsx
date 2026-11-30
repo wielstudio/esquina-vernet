@@ -130,7 +130,7 @@ export function ProductsCarousel() {
           }
         }
         .card {
-          width: clamp(240px, 26vw, 340px);
+          width: clamp(300px, 34vw, 480px);
           flex-shrink: 0;
         }
         .photo {

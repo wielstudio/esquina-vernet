@@ -88,12 +88,12 @@ export default function HomePage() {
       <main>
         <Hero facadeImageUrl={config.facadeImageUrl} />
 
+        <ProductsCarousel />
+
         <BrandProposition
           highlights={config.highlights}
           kitchenGalleryUrls={config.kitchenGalleryUrls}
         />
-
-        <ProductsCarousel />
 
         <PromosCarousel />
 

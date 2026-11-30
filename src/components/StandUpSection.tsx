@@ -181,7 +181,7 @@ export function StandUpSection({ events, onReserveShow }: StandUpSectionProps) {
                     href="https://www.instagram.com/esquinavernet/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-editorial-secondary"
+                    className="btn-editorial-primary"
                   >
                     <InstagramIcon size={17} />
                     @esquinavernet
@@ -192,7 +192,7 @@ export function StandUpSection({ events, onReserveShow }: StandUpSectionProps) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-editorial-secondary"
+                    className="btn-editorial-primary"
                   >
                     <WhatsAppIcon size={17} />
                     Escribinos por WhatsApp

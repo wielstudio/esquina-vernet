@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Header } from '@/components/Header';
 import { MenuViewer } from '@/components/MenuViewer';
 import {
   DEFAULT_SITE_CONFIG,
@@ -16,17 +15,10 @@ export function CartaClient() {
     setConfig(loadSiteConfig());
   }, []);
 
-  // Full-screen viewer under the site nav: the page itself never scrolls.
+  // Full-screen viewer: its toolbar is the only nav (logo, order, close).
   return (
-    <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-      <Header
-        promoBanner={config.promoBanner}
-        promoBannerEnabled={config.promoBannerEnabled}
-        openingHours={config.openingHours}
-      />
-      <main style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-        <MenuViewer />
-      </main>
-    </div>
+    <main style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <MenuViewer openingHours={config.openingHours} />
+    </main>
   );
 }

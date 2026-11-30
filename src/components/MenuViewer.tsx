@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { asset, BASE_PATH } from '@/lib/asset';
 import {
+  DAY_NAMES,
   MENU_PAGES,
   MENU_UI,
   type Lang,
@@ -10,9 +11,22 @@ import {
   type MenuSectionData,
 } from '@/lib/menu-data';
 import {
+  buildWhatsAppUrl,
+  VENUE_INFO,
+  type OpeningHourDay,
+} from '@/lib/site-store';
+import {
   CloseIcon,
+  EsquinaVernetLogo,
+  EsquinaVernetStackedLogo,
   DownloadIcon,
+  FacebookIcon,
   FileIcon,
+  InstagramIcon,
+  MapPinIcon,
+  PhoneIcon,
+  TikTokIcon,
+  WhatsAppIcon,
   ImageIcon,
   MinusIcon,
   PlusIcon,
@@ -24,6 +38,10 @@ const PAGE_W = 794;
 const PAGE_H = 1123;
 const PAGE_BG = '#0c0b0a';
 const LANG_KEY = 'esquina-vernet-lang';
+const ORDER_MESSAGE: Record<Lang, string> = {
+  es: 'Hola Esquina Vernet, quiero hacer un pedido.',
+  en: 'Hi Esquina Vernet, I would like to place an order.',
+};
 
 function Section({ section, lang }: { section: MenuSectionData; lang: Lang }) {
   const price = MENU_UI.price[lang];
@@ -47,45 +65,104 @@ function Section({ section, lang }: { section: MenuSectionData; lang: Lang }) {
   );
 }
 
+
+/** Monday-first order for the hours table. */
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+function InfoBody({
+  lang,
+  hours,
+  qrSvg,
+  menuUrl,
+}: {
+  lang: Lang;
+  hours: OpeningHourDay[];
+  qrSvg: string;
+  menuUrl: string;
+}) {
+  const ui = (key: keyof typeof MENU_UI) => MENU_UI[key][lang];
+  const byDay = new Map(hours.map((h) => [h.dayIndex, h]));
+  return (
+    <section className="m-info" data-section="info">
+      <span className="m-kicker">{ui('hoursKicker')}</span>
+      <h2 className="m-title">{ui('hoursTitle')}</h2>
+      <div className="m-hours">
+        {WEEK_ORDER.map((d) => {
+          const h = byDay.get(d);
+          return (
+            <div key={d} className="m-row m-hours-row">
+              <span className="m-name">{DAY_NAMES[d][lang]}</span>
+              <span className="m-leader" aria-hidden="true" />
+              <span className={h?.open ? 'm-price' : 'm-closed'}>
+                {h?.open ? `${h.from} – ${h.to}` : ui('closed')}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="m-info-cols">
+        <div>
+          <h3 className="m-subtitle">{ui('whereTitle')}</h3>
+          <ul className="m-contact">
+            <li><MapPinIcon size={18} /> {VENUE_INFO.fullAddress}</li>
+            <li><PhoneIcon size={18} /> {VENUE_INFO.landlineDisplay}</li>
+            <li><WhatsAppIcon size={18} /> {VENUE_INFO.phoneDisplay}</li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="m-subtitle">{ui('socialTitle')}</h3>
+          <ul className="m-contact">
+            <li><InstagramIcon size={18} /> {VENUE_INFO.instagramHandle}</li>
+            <li><TikTokIcon size={18} /> {VENUE_INFO.instagramHandle}</li>
+            <li><FacebookIcon size={18} /> /EsquinaVernet</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="m-qr">
+        <div className="m-qr-code" dangerouslySetInnerHTML={{ __html: qrSvg }} />
+        <div>
+          <p className="m-qr-title">{ui('qrPageTitle')}</p>
+          <p className="m-qr-text">{ui('qrPageText')}</p>
+          <p className="m-qr-url">{menuUrl.replace(/^https?:\/\//, '')}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Page({
   page,
   index,
   total,
   lang,
+  hours,
+  qrSvg,
+  menuUrl,
 }: {
   page: MenuPage;
   index: number;
   total: number;
   lang: Lang;
+  hours: OpeningHourDay[];
+  qrSvg: string;
+  menuUrl: string;
 }) {
   return (
     <article className="m-page" data-page={index}>
       <div className="m-frame" aria-hidden="true" />
-      {page.cover ? (
-        <header className="m-cover">
-          <img
-            src={asset('/logos/esquina-vernet-classic.svg')}
-            alt="Esquina Vernet Bar"
-            className="m-cover-logo"
-          />
-          <p className="m-cover-script">{MENU_UI.title[lang]}</p>
-          <p className="m-cover-sub">{MENU_UI.subtitle[lang]}</p>
-        </header>
-      ) : (
-        <header className="m-head">
-          <img
-            src={asset('/logos/esquina-vernet-classic.svg')}
-            alt="Esquina Vernet Bar"
-            className="m-head-logo"
-          />
-          <span className="m-head-script">{MENU_UI.title[lang]}</span>
-        </header>
-      )}
+      <header className="m-head">
+        <EsquinaVernetStackedLogo width={120} className="m-head-logo" />
+        <span className="m-head-script">{MENU_UI.title[lang]}</span>
+      </header>
 
       <div className="m-body">
-        {page.sections.map((s) => (
-          <Section key={s.id} section={s} lang={lang} />
-        ))}
+        {page.info ? (
+          <InfoBody lang={lang} hours={hours} qrSvg={qrSvg} menuUrl={menuUrl} />
+        ) : (
+          page.sections.map((s) => <Section key={s.id} section={s} lang={lang} />)
+        )}
       </div>
 
       <footer className="m-foot">
@@ -110,7 +187,11 @@ function triggerDownload(href: string, filename: string) {
   a.remove();
 }
 
-export function MenuViewer() {
+export function MenuViewer({
+  openingHours,
+}: {
+  openingHours: OpeningHourDay[];
+}) {
   const [lang, setLang] = useState<Lang>('es');
   const [zoom, setZoom] = useState<number | null>(null); // null = fit width
   const [fitScale, setFitScale] = useState(0.8);
@@ -118,6 +199,8 @@ export function MenuViewer() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [qrSvg, setQrSvg] = useState('');
+  const [pageQrSvg, setPageQrSvg] = useState('');
+  const [currentUrl, setCurrentUrl] = useState('');
   const [busy, setBusy] = useState<null | 'png' | 'pdf'>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -179,7 +262,9 @@ export function MenuViewer() {
 
   // Table of contents: every section with its page number.
   const toc = MENU_PAGES.flatMap((p, pageIndex) =>
-    p.sections.map((s) => ({ id: s.id, title: s.title, kicker: s.kicker, pageIndex }))
+    p.info
+      ? [{ id: 'info', title: MENU_UI.infoTitle, kicker: MENU_UI.infoKicker, pageIndex }]
+      : p.sections.map((s) => ({ id: s.id, title: s.title, kicker: s.kicker, pageIndex }))
   );
   const [activeSection, setActiveSection] = useState(toc[0].id);
 
@@ -233,6 +318,23 @@ export function MenuViewer() {
       alive = false;
     };
   }, [qrOpen, menuUrl]);
+
+  // QR printed on the closing page (dark on gold to match the sheet).
+  useEffect(() => {
+    let alive = true;
+    const url = menuUrl();
+    setCurrentUrl(url);
+    import('qrcode').then((QR) =>
+      QR.toString(url, {
+        type: 'svg',
+        margin: 1,
+        color: { dark: '#0c0b0a', light: '#face8d' },
+      }).then((svg) => alive && setPageQrSvg(svg))
+    );
+    return () => {
+      alive = false;
+    };
+  }, [menuUrl]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -319,6 +421,10 @@ export function MenuViewer() {
     <div className="viewer">
       <div className="toolbar" role="toolbar" aria-label="Visor de carta">
         <div className="tb-group">
+          <a href={asset('/')} className="tb-logo" aria-label="Esquina Vernet - Inicio">
+            <EsquinaVernetLogo compact />
+          </a>
+          <span className="tb-divider" aria-hidden="true" />
           <span className="tb-title">{ui('title')}</span>
           <span className="tb-page" aria-live="polite">
             <span className="tb-page-label">{ui('page')} </span>
@@ -387,14 +493,23 @@ export function MenuViewer() {
             )}
           </div>
 
-          <button type="button" className="tb-btn" onClick={() => setQrOpen(true)} aria-label={ui('qr')} title={ui('qr')}>
+          <button type="button" className="tb-btn tb-qr" onClick={() => setQrOpen(true)} aria-label={ui('qr')} title={ui('qr')}>
             <QrIcon size={16} />
             <span className="tb-label">QR</span>
           </button>
 
-          <a href={asset('/')} className="tb-btn tb-close">
+          <a href={asset('/')} className="tb-btn tb-close" aria-label={ui('close')} title={ui('close')}>
             <CloseIcon size={16} />
             <span className="tb-label">{ui('close')}</span>
+          </a>
+
+          <a
+            href={buildWhatsAppUrl(ORDER_MESSAGE[lang])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-editorial-primary tb-order"
+          >
+            {ui('order')}
           </a>
         </div>
       </div>
@@ -435,7 +550,15 @@ export function MenuViewer() {
               style={{ width: PAGE_W * scale, height: PAGE_H * scale }}
             >
               <div className="page-scale" style={{ transform: `scale(${scale})` }}>
-                <Page page={page} index={i} total={total} lang={lang} />
+                <Page
+                  page={page}
+                  index={i}
+                  total={total}
+                  lang={lang}
+                  hours={openingHours}
+                  qrSvg={pageQrSvg}
+                  menuUrl={currentUrl}
+                />
               </div>
             </div>
           ))}
@@ -468,7 +591,7 @@ export function MenuViewer() {
             <button type="button" className="qr-close" onClick={() => setQrOpen(false)} aria-label={ui('close')}>
               <CloseIcon size={18} />
             </button>
-            <img src={asset('/logos/esquina-vernet-classic.svg')} alt="" className="qr-logo" />
+            <EsquinaVernetStackedLogo width={130} className="qr-logo" />
             <h2 className="qr-title">{ui('qrTitle')}</h2>
             <div className="qr-code" dangerouslySetInnerHTML={{ __html: qrSvg }} />
             <p className="qr-hint">{ui('qrHint')}</p>
@@ -505,6 +628,23 @@ export function MenuViewer() {
           display: flex;
           align-items: center;
           gap: 0.5rem;
+        }
+        .tb-logo {
+          display: inline-flex;
+          align-items: center;
+          flex-shrink: 0;
+        }
+        .tb-divider {
+          width: 1px;
+          height: 22px;
+          margin-inline: 0.35rem;
+          background: var(--nique-border-strong);
+        }
+        .tb-order {
+          height: 38px;
+          padding: 0 1.15rem !important;
+          font-size: 0.8rem !important;
+          white-space: nowrap;
         }
         .tb-title {
           font-family: var(--font-script), Georgia, serif;
@@ -551,15 +691,6 @@ export function MenuViewer() {
         .tb-pct {
           min-width: 62px;
           font-variant-numeric: tabular-nums;
-        }
-        .tb-close {
-          background: var(--nique-button-bg);
-          border-color: var(--nique-button-bg);
-          color: #161310;
-          font-weight: 600;
-        }
-        .tb-close:hover {
-          background: transparent;
         }
         .lang {
           display: inline-flex;
@@ -809,7 +940,7 @@ export function MenuViewer() {
           color: var(--nique-primary);
         }
         .qr-logo {
-          width: 84px;
+          display: block;
         }
         .qr-title {
           font-size: 1.15rem;
@@ -881,12 +1012,28 @@ export function MenuViewer() {
           .tb-zoom {
             display: none;
           }
-          .tb-title {
-            font-size: 1.35rem;
+          .tb-title,
+          .tb-divider,
+          .tb-page,
+          .tb-qr {
+            display: none;
+          }
+          .tb-logo :global(svg) {
+            width: 112px;
+            height: auto;
           }
           .tb-close {
             width: 36px;
             padding: 0;
+          }
+          .lang-btn {
+            min-width: 30px;
+          }
+          .toolbar {
+            gap: 0.4rem;
+          }
+          .tb-group {
+            gap: 0.35rem;
           }
         }
       `}</style>
@@ -925,31 +1072,6 @@ export function MenuViewer() {
           border: 1px solid rgba(250, 206, 141, 0.1);
           border-radius: 2px;
         }
-        .m-cover {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          margin-bottom: 26px;
-        }
-        .m-cover-logo {
-          width: 170px;
-          height: auto;
-        }
-        .m-cover-script {
-          margin-top: 6px;
-          font-family: var(--font-script), Georgia, serif;
-          font-size: 64px;
-          line-height: 1;
-          color: #face8d;
-        }
-        .m-cover-sub {
-          margin-top: 4px;
-          font-size: 12px;
-          letter-spacing: 0.28em;
-          text-transform: uppercase;
-          color: rgba(243, 236, 224, 0.6);
-        }
         .m-head {
           display: flex;
           align-items: center;
@@ -959,8 +1081,7 @@ export function MenuViewer() {
           border-bottom: 1px solid rgba(250, 206, 141, 0.2);
         }
         .m-head-logo {
-          width: 70px;
-          height: auto;
+          display: block;
         }
         .m-head-script {
           font-family: var(--font-script), Georgia, serif;
@@ -1035,6 +1156,94 @@ export function MenuViewer() {
           line-height: 1.45;
           color: rgba(243, 236, 224, 0.58);
           max-width: 46ch;
+        }
+        .m-info {
+          display: flex;
+          flex-direction: column;
+        }
+        .m-hours {
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .m-closed {
+          font-size: 14px;
+          font-weight: 600;
+          color: rgba(243, 236, 224, 0.4);
+          white-space: nowrap;
+        }
+        .m-info-cols {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+          margin-top: 34px;
+        }
+        .m-subtitle {
+          font-family: var(--font-impact), Impact, sans-serif;
+          font-size: 24px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: #face8d;
+          margin-bottom: 12px;
+        }
+        .m-contact {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          font-size: 15px;
+          color: #f3ece0;
+        }
+        .m-contact li {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .m-contact svg {
+          flex-shrink: 0;
+          color: #face8d;
+        }
+        .m-qr {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+          margin-top: 36px;
+          padding: 22px;
+          border: 1px solid rgba(250, 206, 141, 0.3);
+          border-radius: 12px;
+          background: rgba(250, 206, 141, 0.05);
+        }
+        .m-qr-code {
+          flex: 0 0 150px;
+          width: 150px;
+          height: 150px;
+          border-radius: 8px;
+          overflow: hidden;
+        }
+        .m-qr-code svg {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+        .m-qr-title {
+          font-family: var(--font-script), Georgia, serif;
+          font-size: 38px;
+          line-height: 1;
+          color: #face8d;
+        }
+        .m-qr-text {
+          margin-top: 8px;
+          font-size: 15px;
+          color: rgba(243, 236, 224, 0.75);
+        }
+        .m-qr-url {
+          margin-top: 6px;
+          font-size: 12px;
+          letter-spacing: 0.04em;
+          color: rgba(243, 236, 224, 0.45);
+          word-break: break-all;
         }
         .m-foot {
           margin-top: 18px;

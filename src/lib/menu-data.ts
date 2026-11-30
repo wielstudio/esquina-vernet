@@ -21,16 +21,27 @@ export interface MenuSectionData {
 
 export interface MenuPage {
   id: string;
-  cover?: boolean;
+  /** Closing page with hours, address, socials, phone and a QR. */
+  info?: boolean;
   sections: MenuSectionData[];
 }
 
 const t = (es: string, en: string): L10n => ({ es, en });
 
+/** Day names by dayIndex (0 = Sunday), matching OpeningHourDay. */
+export const DAY_NAMES: L10n[] = [
+  { es: 'Domingo', en: 'Sunday' },
+  { es: 'Lunes', en: 'Monday' },
+  { es: 'Martes', en: 'Tuesday' },
+  { es: 'Miércoles', en: 'Wednesday' },
+  { es: 'Jueves', en: 'Thursday' },
+  { es: 'Viernes', en: 'Friday' },
+  { es: 'Sábado', en: 'Saturday' },
+];
+
 export const MENU_PAGES: MenuPage[] = [
   {
     id: 'p1',
-    cover: true,
     sections: [
       {
         id: 'pizzas',
@@ -169,6 +180,11 @@ export const MENU_PAGES: MenuPage[] = [
       },
     ],
   },
+  {
+    id: 'p5',
+    info: true,
+    sections: [],
+  },
 ];
 
 export const MENU_UI: Record<string, L10n> = {
@@ -181,6 +197,19 @@ export const MENU_UI: Record<string, L10n> = {
   ),
   page: t('Página', 'Page'),
   index: t('Índice', 'Contents'),
+  order: t('Pedir', 'Order'),
+  infoKicker: t('Visitanos', 'Visit us'),
+  infoTitle: t('Info y contacto', 'Info & contact'),
+  hoursKicker: t('Te esperamos', 'We are open'),
+  hoursTitle: t('Horarios', 'Opening hours'),
+  closed: t('Cerrado', 'Closed'),
+  whereTitle: t('Dónde estamos', 'Find us'),
+  socialTitle: t('Redes', 'Social'),
+  qrPageTitle: t('Llevate el menú', 'Take the menu with you'),
+  qrPageText: t(
+    'Escaneá el código para abrirlo en tu celular.',
+    'Scan the code to open it on your phone.'
+  ),
   of: t('de', 'of'),
   close: t('Cerrar menú', 'Close menu'),
   download: t('Descargar', 'Download'),

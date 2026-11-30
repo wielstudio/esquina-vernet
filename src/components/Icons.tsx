@@ -65,6 +65,48 @@ export function WhatsAppIcon({ size = 20, className }: IconProps) {
   );
 }
 
+/**
+ * The nav wordmark stacked on two lines: ESQUINA on top, VERNET + star
+ * below. Same paths as the nav logo, re-positioned (offsets measured from
+ * each layer's bounding box).
+ */
+export function EsquinaVernetStackedLogo({
+  width = 220,
+  className = '',
+}: {
+  width?: number;
+  className?: string;
+}) {
+  const W = 2230;
+  const H = 1000;
+  const layer = (paths: readonly LogoPath[], fill: string) => (
+    <g fill={fill}>
+      {paths.map(([d, x, y], i) => (
+        <path key={i} d={d} transform={`translate(${x} ${y})`} />
+      ))}
+    </g>
+  );
+  return (
+    <svg
+      width={width}
+      height={Math.round((width * H) / W)}
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Esquina Vernet"
+      className={className}
+    >
+      {layer(NAV_LOGO_BACKE, '#0B0B0B')}
+      {layer(NAV_LOGO_ESQUINA, '#FAFAFA')}
+      {/* VERNET line: shift left under ESQUINA and down one line */}
+      <g transform="translate(-1745 470)">
+        {layer(NAV_LOGO_BACKV, '#0B0B0B')}
+        {layer(NAV_LOGO_VERNET, '#FFC812')}
+        {layer(NAV_LOGO_STAR, '#FFC812')}
+      </g>
+    </svg>
+  );
+}
+
 function StrokeIcon({
   size = 18,
   className,

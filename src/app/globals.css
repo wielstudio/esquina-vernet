@@ -273,3 +273,31 @@ a:hover > .brand-logo-link .brand-vernet,
 .section-rule {
   border-top: 1px solid var(--nique-border);
 }
+
+/* Light theme for the admin panel: remap the dark tokens so forms read clearly */
+.admin-light {
+  color-scheme: light;
+  --nique-bg: #f4efe6;
+  --nique-surface: #ffffff;
+  --nique-white: #161310;
+  --nique-muted: #5a5148;
+  --nique-border: #e2d6c2;
+  --nique-border-strong: #c9b89c;
+  --paper-black: #f4efe6;
+  --paper-charcoal: #ffffff;
+  --ink-cream: #161310;
+  --ink-ash: #5a5148;
+  --rule-hairline: #e2d6c2;
+  --rule-strong: #c9b89c;
+  --paper-sheet: #ffffff;
+  --paper-warm: #f7f0e3;
+  --ink-dim: #857a6d;
+  --accent-brass: #9a6a1f;
+  --accent-sodium: #b0561c;
+  --rule-brass: rgba(154, 106, 31, 0.4);
+  color: #161310;
+}
+.admin-light .btn-editorial-secondary:hover {
+  border-color: #9a6a1f;
+  color: #9a6a1f;
+}

@@ -194,7 +194,10 @@ export default function AdminPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--paper-black)' }}>
+    <div
+      className="admin-light"
+      style={{ minHeight: '100vh', backgroundColor: 'var(--paper-black)' }}
+    >
       {/* Top Admin Header */}
       <header
         style={{
@@ -433,7 +436,7 @@ export default function AdminPage() {
                   style={{
                     padding: '1.15rem',
                     borderRadius: 'var(--radius-sm)',
-                    background: '#09090b',
+                    background: '#fbf7f0',
                     border: '1px solid var(--rule-hairline)',
                   }}
                 >
@@ -1026,27 +1029,51 @@ export default function AdminPage() {
           }
         }
         label {
-          font-size: 0.8rem;
-          color: var(--ink-ash);
+          font-size: 0.82rem;
+          font-weight: 500;
+          color: #3d362f;
         }
         input,
         select,
         textarea {
           width: 100%;
-          padding: 0.65rem 0.8rem;
+          padding: 0.7rem 0.85rem;
           border-radius: var(--radius-sm);
-          border: 1px solid var(--rule-hairline);
-          background: rgba(255, 255, 255, 0.03);
-          color: var(--ink-cream);
-          font-size: 0.9rem;
+          border: 1px solid #d6c6a8;
+          background: #ffffff;
+          color: #161310;
+          font-size: 0.92rem;
+          transition: border-color var(--transition-tactile),
+            box-shadow var(--transition-tactile);
+        }
+        input::placeholder,
+        textarea::placeholder {
+          color: #9a8f82;
+        }
+        input:hover,
+        select:hover,
+        textarea:hover {
+          border-color: #b9a380;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+          outline: none;
+          border-color: #c98a2e;
+          box-shadow: 0 0 0 3px rgba(227, 174, 87, 0.3);
         }
         select option {
-          background: #141418;
+          background: #ffffff;
+          color: #161310;
+        }
+        .admin-card {
+          box-shadow: 0 1px 2px rgba(22, 19, 16, 0.06),
+            0 8px 24px rgba(22, 19, 16, 0.05);
         }
         .admin-list-item {
           padding: 1rem;
           border-radius: var(--radius-sm);
-          background: rgba(255, 255, 255, 0.025);
+          background: #fbf7f0;
           border: 1px solid var(--rule-hairline);
         }
       `}</style>

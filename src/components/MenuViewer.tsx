@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { asset, BASE_PATH } from '@/lib/asset';
 import {
   DAY_NAMES,
+  loadMenuPages,
   MENU_PAGES,
   MENU_UI,
   type Lang,
@@ -50,12 +51,12 @@ function Section({ section, lang }: { section: MenuSectionData; lang: Lang }) {
       <span className="m-kicker">{section.kicker[lang]}</span>
       <h2 className="m-title">{section.title[lang]}</h2>
       <div className={section.layout === 'grid' ? 'm-grid' : 'm-list'}>
-        {section.items.map((item) => (
-          <div key={item.name.es} className="m-item">
+        {section.items.map((item, i) => (
+          <div key={`${item.name.es}-${i}`} className="m-item">
             <div className="m-row">
               <span className="m-name">{item.name[lang]}</span>
               <span className="m-leader" aria-hidden="true" />
-              <span className="m-price">{price}</span>
+              <span className="m-price">{item.price?.trim() || price}</span>
             </div>
             {item.desc && <p className="m-desc">{item.desc[lang]}</p>}
           </div>
@@ -202,12 +203,14 @@ export function MenuViewer({
   const [pageQrSvg, setPageQrSvg] = useState('');
   const [currentUrl, setCurrentUrl] = useState('');
   const [busy, setBusy] = useState<null | 'png' | 'pdf'>(null);
+  const [pages, setPages] = useState(MENU_PAGES);
+  useEffect(() => setPages(loadMenuPages()), []);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const scale = zoom ?? fitScale;
   const ui = (key: keyof typeof MENU_UI) => MENU_UI[key][lang];
-  const total = MENU_PAGES.length;
+  const total = pages.length;
 
   // Language: ?lang=en wins, then the saved preference.
   useEffect(() => {
@@ -261,7 +264,7 @@ export function MenuViewer({
   }, [scale]);
 
   // Table of contents: every section with its page number.
-  const toc = MENU_PAGES.flatMap((p, pageIndex) =>
+  const toc = pages.flatMap((p, pageIndex) =>
     p.info
       ? [{ id: 'info', title: MENU_UI.infoTitle, kicker: MENU_UI.infoKicker, pageIndex }]
       : p.sections.map((s) => ({ id: s.id, title: s.title, kicker: s.kicker, pageIndex }))
@@ -539,7 +542,7 @@ export function MenuViewer({
 
       <div className="scroller" ref={scrollerRef} onScroll={onScroll}>
         <div className="pages">
-          {MENU_PAGES.map((page, i) => (
+          {pages.map((page, i) => (
             <div
               key={page.id}
               ref={(el) => {
@@ -565,7 +568,7 @@ export function MenuViewer({
         </div>
 
         <nav className="pager" aria-label={ui('page')}>
-          {MENU_PAGES.map((p, i) => (
+          {pages.map((p, i) => (
             <button
               key={p.id}
               type="button"

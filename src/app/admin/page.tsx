@@ -12,8 +12,17 @@ import {
   type SocialPost,
   type StandUpEvent,
 } from '@/lib/site-store';
+import {
+  loadMenuPages,
+  MENU_PAGES,
+  resetMenuPages,
+  saveMenuPages,
+  type MenuItem,
+  type MenuPage,
+} from '@/lib/menu-data';
 
 type AdminTab =
+  | 'menu'
   | 'redes'
   | 'standup'
   | 'horarios'
@@ -23,7 +32,7 @@ type AdminTab =
 
 export default function AdminPage() {
   const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
-  const [activeTab, setActiveTab] = useState<AdminTab>('redes');
+  const [activeTab, setActiveTab] = useState<AdminTab>('menu');
   const [savedNotice, setSavedNotice] = useState('');
 
   // Social Media Post Editor state
@@ -51,8 +60,13 @@ export default function AdminPage() {
   const [revTexto, setRevTexto] = useState('');
   const [revFecha, setRevFecha] = useState('');
 
+  // Menu editor state (feeds the /carta viewer)
+  const [menuPages, setMenuPages] = useState<MenuPage[]>(MENU_PAGES);
+  const [menuSectionId, setMenuSectionId] = useState('pizzas');
+
   useEffect(() => {
     setConfig(loadSiteConfig());
+    setMenuPages(loadMenuPages());
   }, []);
 
   const persist = (next: SiteConfig, message = 'Cambios guardados en el sitio.') => {
@@ -177,6 +191,50 @@ export default function AdminPage() {
     reader.readAsDataURL(file);
   };
 
+  const menuSections = menuPages.flatMap((p) => p.sections);
+  const menuSection =
+    menuSections.find((sec) => sec.id === menuSectionId) ?? menuSections[0];
+
+  const persistMenu = (next: MenuPage[], message = 'Menú actualizado.') => {
+    setMenuPages(next);
+    saveMenuPages(next);
+    setSavedNotice(message);
+    window.setTimeout(() => setSavedNotice(''), 2600);
+  };
+
+  const updateMenuItems = (
+    sectionId: string,
+    update: (items: MenuItem[]) => MenuItem[],
+    message?: string
+  ) => {
+    persistMenu(
+      menuPages.map((p) => ({
+        ...p,
+        sections: p.sections.map((sec) =>
+          sec.id === sectionId ? { ...sec, items: update(sec.items) } : sec
+        ),
+      })),
+      message
+    );
+  };
+
+  const editMenuItem = (
+    index: number,
+    field: 'name' | 'desc' | 'price',
+    value: string
+  ) => {
+    updateMenuItems(menuSection.id, (items) =>
+      items.map((it, i) => {
+        if (i !== index) return it;
+        if (field === 'price') return { ...it, price: value };
+        const prev = it[field] ?? { es: '', en: '' };
+        // Keep EN in sync while it mirrors ES (items created here).
+        const en = prev.en === prev.es ? value : prev.en;
+        return { ...it, [field]: { es: value, en } };
+      })
+    );
+  };
+
   const handleAddReview = (e: React.FormEvent) => {
     e.preventDefault();
     if (!revAutor.trim() || !revTexto.trim()) return;
@@ -298,6 +356,7 @@ export default function AdminPage() {
         >
           {(
             [
+              ['menu', 'Menú'],
               ['redes', 'Editor Social Media'],
               ['standup', 'Agenda Stand Up'],
               ['horarios', 'Horarios y Banner'],
@@ -319,6 +378,133 @@ export default function AdminPage() {
             </button>
           ))}
         </div>
+
+        {/* TAB 0: Menu editor (/carta) */}
+        {activeTab === 'menu' && menuSection && (
+          <div className="admin-card">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '1rem',
+              }}
+            >
+              <div>
+                <h2 className="font-display admin-card-title">Editar el menú</h2>
+                <p style={{ fontSize: '0.88rem', color: 'var(--ink-ash)' }}>
+                  Los cambios se ven al instante en el menú online, en el PDF
+                  descargable y en el que abre el QR.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                <a
+                  href="../carta/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-editorial-secondary"
+                  style={{ padding: '0.55rem 1rem', fontSize: '0.85rem' }}
+                >
+                  Ver menú
+                </a>
+                <button
+                  type="button"
+                  className="btn-editorial-secondary"
+                  style={{ padding: '0.55rem 1rem', fontSize: '0.85rem' }}
+                  onClick={() => {
+                    resetMenuPages();
+                    setMenuPages(MENU_PAGES);
+                    setSavedNotice('Menú restaurado.');
+                    window.setTimeout(() => setSavedNotice(''), 2600);
+                  }}
+                >
+                  Restaurar original
+                </button>
+              </div>
+            </div>
+
+            <div className="admin-chips" role="tablist" aria-label="Secciones del menú">
+              {menuSections.map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={sec.id === menuSection.id}
+                  className={
+                    sec.id === menuSection.id
+                      ? 'btn-editorial-primary'
+                      : 'btn-editorial-secondary'
+                  }
+                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem' }}
+                  onClick={() => setMenuSectionId(sec.id)}
+                >
+                  {sec.title.es} ({sec.items.length})
+                </button>
+              ))}
+            </div>
+
+            <div className="admin-menu-head" aria-hidden="true">
+              <span>Producto</span>
+              <span>Descripción</span>
+              <span>Precio</span>
+              <span />
+            </div>
+            {menuSection.items.map((item, i) => (
+              <div key={menuSection.id + '-' + i} className="admin-menu-row">
+                <input
+                  aria-label="Producto"
+                  value={item.name.es}
+                  onChange={(e) => editMenuItem(i, 'name', e.target.value)}
+                />
+                <input
+                  aria-label="Descripción"
+                  placeholder="Opcional"
+                  value={item.desc?.es ?? ''}
+                  onChange={(e) => editMenuItem(i, 'desc', e.target.value)}
+                />
+                <input
+                  aria-label="Precio"
+                  placeholder="$ precio"
+                  value={item.price ?? ''}
+                  onChange={(e) => editMenuItem(i, 'price', e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn-editorial-secondary"
+                  style={{ padding: '0.45rem 0.7rem', fontSize: '0.78rem' }}
+                  onClick={() =>
+                    updateMenuItems(
+                      menuSection.id,
+                      (items) => items.filter((_, j) => j !== i),
+                      'Producto eliminado.'
+                    )
+                  }
+                >
+                  Eliminar
+                </button>
+              </div>
+            ))}
+            <div>
+              <button
+                type="button"
+                className="btn-editorial-primary"
+                onClick={() =>
+                  updateMenuItems(
+                    menuSection.id,
+                    (items) => [
+                      ...items,
+                      { name: { es: 'Nuevo producto', en: 'Nuevo producto' } },
+                    ],
+                    'Producto agregado.'
+                  )
+                }
+              >
+                Agregar producto
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* TAB 1: Social Media Post Editor */}
         {activeTab === 'redes' && (
@@ -1069,6 +1255,34 @@ export default function AdminPage() {
         .admin-card {
           box-shadow: 0 1px 2px rgba(22, 19, 16, 0.06),
             0 8px 24px rgba(22, 19, 16, 0.05);
+        }
+        .admin-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+        }
+        .admin-menu-head,
+        .admin-menu-row {
+          display: grid;
+          grid-template-columns: 1.1fr 2fr 0.7fr auto;
+          gap: 0.6rem;
+          align-items: center;
+        }
+        .admin-menu-head {
+          font-size: 0.74rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #7a6f62;
+        }
+        @media (max-width: 720px) {
+          .admin-menu-head {
+            display: none;
+          }
+          .admin-menu-row {
+            grid-template-columns: 1fr 1fr;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--rule-hairline);
+          }
         }
         .admin-list-item {
           padding: 1rem;

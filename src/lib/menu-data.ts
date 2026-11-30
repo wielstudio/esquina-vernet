@@ -9,6 +9,8 @@ export type L10n = Record<Lang, string>;
 export interface MenuItem {
   name: L10n;
   desc?: L10n;
+  /** Price set from /admin; the "$ precio" placeholder shows when empty. */
+  price?: string;
 }
 
 export interface MenuSectionData {
@@ -225,3 +227,28 @@ export const MENU_UI: Record<string, L10n> = {
   fit: t('Ajustar', 'Fit'),
   address: t('Av. Vernet 101 · Parque Chacabuco', 'Av. Vernet 101 · Parque Chacabuco'),
 };
+
+const MENU_STORAGE_KEY = 'esquina-vernet-menu-v1';
+
+/** Menu pages with the edits saved from /admin applied (mock: localStorage). */
+export function loadMenuPages(): MenuPage[] {
+  if (typeof window === 'undefined') return MENU_PAGES;
+  try {
+    const raw = window.localStorage.getItem(MENU_STORAGE_KEY);
+    if (!raw) return MENU_PAGES;
+    const parsed = JSON.parse(raw) as MenuPage[];
+    return Array.isArray(parsed) && parsed.length ? parsed : MENU_PAGES;
+  } catch {
+    return MENU_PAGES;
+  }
+}
+
+export function saveMenuPages(pages: MenuPage[]): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(pages));
+}
+
+export function resetMenuPages(): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem(MENU_STORAGE_KEY);
+}

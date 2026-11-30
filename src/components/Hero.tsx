@@ -1,39 +1,15 @@
 'use client';
 
 import React from 'react';
-import {
-  InfiniteFrameCarousel,
-  type CarouselFrameItem,
-} from './InfiniteFrameCarousel';
 import { HeroShowcase } from './HeroShowcase';
 import { ScrollReveal } from './ScrollReveal';
 
 interface HeroProps {
   facadeImageUrl?: string;
-  venueGalleryUrls?: string[];
 }
 
-const DEFAULT_VENUE_FRAMES: CarouselFrameItem[] = [
-  { id: 'vf-1', label: 'Esquina · Av. Vernet 101', tag: 'Imagen del local', aspectRatio: '16/10' },
-  { id: 'vf-2', label: 'Salón de noche', tag: 'Archivo visual', aspectRatio: '16/10' },
-  { id: 'vf-3', label: 'La barra', tag: 'Imagen del local', aspectRatio: '16/10' },
-  { id: 'vf-4', label: 'Noche de barrio', tag: 'Imagen próximamente', aspectRatio: '16/10' },
-  { id: 'vf-5', label: 'Vereda y esquina', tag: 'Archivo visual', aspectRatio: '16/10' },
-];
-
-export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
+export function Hero({ facadeImageUrl }: HeroProps) {
   const hasRealPhoto = Boolean(facadeImageUrl && facadeImageUrl.trim().length > 0);
-  const stripItems: CarouselFrameItem[] =
-    venueGalleryUrls.length > 0
-      ? venueGalleryUrls.map((url, idx) => ({
-          id: `vg-${idx}`,
-          label: `Esquina Vernet · ${idx + 1}`,
-          tag: 'Imagen del local',
-          aspectRatio: '16/10',
-          imageUrl: url,
-          alt: `Fotografía del local Esquina Vernet ${idx + 1}`,
-        }))
-      : DEFAULT_VENUE_FRAMES;
 
   return (
     <section
@@ -76,10 +52,6 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
               width={520}
               height={446}
             />
-            <span className="nique-hero-script">
-              Parque Chacabuco · Buenos Aires
-            </span>
-
             <h1 className="nique-hero-title">
               Esta esquina no se termina cuando termina la cena.
             </h1>
@@ -108,44 +80,13 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
         </div>
       </div>
 
-      {/* Continuous Visual Strip after the Hero */}
-      <div
-        style={{
-          paddingBlock: '2.25rem 2.75rem',
-          borderTop: '1px solid var(--nique-border)',
-        }}
-      >
-        <div
-          className="container"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            marginBottom: '1rem',
-            fontSize: '0.75rem',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--nique-muted)',
-          }}
-        >
-          <span>Archivo visual · Esquina Vernet</span>
-          <span>Av. Vernet 101</span>
-        </div>
-        <InfiniteFrameCarousel
-          items={stripItems}
-          ariaLabel="Tira visual de Esquina Vernet"
-          durationSeconds={72}
-          cardWidth="clamp(250px, 25vw, 340px)"
-        />
-      </div>
-
       <style jsx>{`
         .nique-hero-canvas {
           position: relative;
-          min-height: calc(100vh - 96px);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 4.5rem 1.5rem 7rem;
+          padding: 2.25rem 1.5rem 3rem;
           overflow: hidden;
           background: radial-gradient(
               circle at 50% 35%,
@@ -222,7 +163,7 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
             text-align: left;
           }
           .nique-hero-center :global(.nique-hero-showcase) {
-            flex: 0 0 min(38%, 420px);
+            flex: 0 0 min(46%, 560px);
             max-width: none;
           }
           .nique-hero-logo {
@@ -236,9 +177,6 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
           .nique-hero-title {
             font-size: clamp(2.6rem, 4.1vw, 4.2rem) !important;
           }
-          .nique-hero-script {
-            font-size: clamp(2.2rem, 3.3vw, 3.6rem) !important;
-          }
           .nique-hero-subtitle {
             margin-inline: 0 !important;
           }
@@ -246,18 +184,36 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
             justify-content: flex-start !important;
           }
         }
+        @media (max-width: 639px) {
+          .nique-hero-canvas {
+            padding: 1.75rem 1.25rem 2.5rem;
+          }
+          .nique-hero-center {
+            gap: 2.5rem;
+          }
+          .nique-hero-title {
+            font-size: clamp(2.1rem, 9vw, 2.6rem) !important;
+            margin-bottom: 1rem !important;
+          }
+          .nique-hero-subtitle {
+            font-size: 1rem !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .nique-hero-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .nique-hero-actions :global(a) {
+            justify-content: center;
+          }
+          .nique-hero-logo {
+            width: 96px;
+          }
+        }
         @media (prefers-reduced-motion: reduce) {
           .nique-hero-logo {
             animation: none;
           }
-        }
-        .nique-hero-script {
-          display: block;
-          font-family: var(--font-script), Georgia, serif;
-          font-size: clamp(2.6rem, 5.2vw, 5rem);
-          line-height: 0.9;
-          color: var(--nique-primary);
-          margin-bottom: 0.5rem;
         }
         .nique-hero-title {
           font-family: 'Chillax', var(--font-sans), sans-serif;

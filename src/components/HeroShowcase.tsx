@@ -56,7 +56,7 @@ export function HeroShowcase() {
         {SLIDES.map((slide, i) => (
           <div
             key={i}
-            className={`slide ${i === active ? 'is-active' : ''}`}
+            className={`slide slide-${slide.kind} ${i === active ? 'is-active' : ''}`}
             aria-hidden={i !== active}
           >
             {slide.kind === 'photo' ? (
@@ -89,25 +89,14 @@ export function HeroShowcase() {
       <style jsx>{`
         .showcase {
           width: 100%;
-          max-width: 420px;
+          max-width: 560px;
           margin-inline: auto;
         }
         .stage {
           position: relative;
           aspect-ratio: 4 / 5;
           overflow: hidden;
-          border-radius: 16px;
-          border: 1px solid rgba(250, 206, 141, 0.35);
           background: #0b0b0b;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
-            0 0 40px rgba(227, 174, 87, 0.12);
-          transition: box-shadow var(--transition-tactile),
-            border-color var(--transition-tactile);
-        }
-        .stage:hover {
-          border-color: rgba(250, 206, 141, 0.6);
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
-            0 0 52px rgba(227, 174, 87, 0.22);
         }
         .slide {
           position: absolute;
@@ -131,6 +120,24 @@ export function HeroShowcase() {
         .slide :global(.art) {
           width: 100%;
           height: 100%;
+        }
+        @media (min-width: 1000px) {
+          .stage {
+            aspect-ratio: 1 / 1;
+          }
+          .slide-promo {
+            display: flex;
+            justify-content: center;
+            background: radial-gradient(
+              circle at 50% 40%,
+              rgba(250, 206, 141, 0.12),
+              #0b0b0b 70%
+            );
+          }
+          .slide-promo :global(.art) {
+            width: auto;
+            aspect-ratio: 4 / 5;
+          }
         }
         .caption {
           position: absolute;

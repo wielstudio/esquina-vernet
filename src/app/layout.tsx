@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Allura, Anton, Plus_Jakarta_Sans } from 'next/font/google';
+import StyledJsxRegistry from './StyledJsxRegistry';
 import './globals.css';
 
 const allura = Allura({
@@ -66,7 +67,9 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <StyledJsxRegistry>{children}</StyledJsxRegistry>
+      </body>
     </html>
   );
 }

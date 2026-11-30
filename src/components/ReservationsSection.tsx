@@ -525,6 +525,18 @@ export function ReservationsSection({
           border: 1px solid var(--nique-border);
           border-radius: 10px;
         }
+        /* Light form panel for legibility: remap ink tokens to dark tones */
+        .reservas-form-panel {
+          --ink-cream: #161310;
+          --ink-ash: #5a5148;
+          --nique-white: #161310;
+          --nique-muted: #5a5148;
+          --accent-sodium: #b0561c;
+          color: #161310;
+          color-scheme: light;
+          background-color: #f7f0e3;
+          border-color: #e4d6bd;
+        }
         .form-grid {
           display: grid;
           grid-template-columns: 1fr;
@@ -545,40 +557,50 @@ export function ReservationsSection({
         }
         label {
           font-size: 0.85rem;
-          font-weight: 400;
-          color: var(--nique-muted);
+          font-weight: 500;
+          color: #3d362f;
+        }
+        input,
+        select,
+        textarea {
+          width: 100%;
+          padding: 14px 18px;
+          border-radius: 10px;
+          border: 1px solid #d6c6a8;
+          background: #ffffff;
+          color: #161310;
+          font-size: 1rem;
+          transition: border-color var(--transition-tactile),
+            box-shadow var(--transition-tactile);
         }
         input,
         select {
-          width: 100%;
-          height: 64px;
-          padding: 16px 24px;
-          border-radius: 10px;
-          border: 1px solid var(--nique-border);
-          background: #050505;
-          color: var(--nique-white);
-          font-size: 1rem;
-          transition: border-color var(--transition-tactile);
+          height: 54px;
         }
-        textarea {
-          width: 100%;
-          padding: 16px 24px;
-          border-radius: 10px;
-          border: 1px solid var(--nique-border);
-          background: #050505;
-          color: var(--nique-white);
-          font-size: 1rem;
-          transition: border-color var(--transition-tactile);
+        input::placeholder,
+        textarea::placeholder {
+          color: #9a8f82;
+        }
+        input:hover,
+        select:hover,
+        textarea:hover {
+          border-color: #b9a380;
         }
         input:focus,
         select:focus,
         textarea:focus {
           outline: none;
-          border-color: var(--nique-primary);
+          border-color: #c98a2e;
+          box-shadow: 0 0 0 3px rgba(227, 174, 87, 0.3);
         }
         select option {
-          background: #0b0b0b;
-          color: var(--nique-white);
+          background: #ffffff;
+          color: #161310;
+        }
+        .reservas-form-panel :global(.btn-editorial-primary) {
+          background: #161310;
+          border-color: #161310;
+          color: #face8d;
         }
       `}</style>
     </section>

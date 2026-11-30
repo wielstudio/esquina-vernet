@@ -5,6 +5,7 @@ import {
   InfiniteFrameCarousel,
   type CarouselFrameItem,
 } from './InfiniteFrameCarousel';
+import { HeroShowcase } from './HeroShowcase';
 import { ScrollReveal } from './ScrollReveal';
 
 interface HeroProps {
@@ -67,7 +68,7 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
         )}
 
         <div className="nique-hero-center">
-          <ScrollReveal className="nique-hero-logo-wrap" delayMs={150}>
+          <ScrollReveal className="nique-hero-copy">
             <img
               src="/logos/esquina-vernet-classic.svg"
               alt="Esquina Vernet Bar"
@@ -75,8 +76,6 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
               width={520}
               height={446}
             />
-          </ScrollReveal>
-          <ScrollReveal className="nique-hero-copy">
             <span className="nique-hero-script">
               Parque Chacabuco · Buenos Aires
             </span>
@@ -102,6 +101,9 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
             <p className="nique-hero-location">
               Av. Vernet 101 · Parque Chacabuco · Buenos Aires
             </p>
+          </ScrollReveal>
+          <ScrollReveal className="nique-hero-showcase" delayMs={150}>
+            <HeroShowcase />
           </ScrollReveal>
         </div>
       </div>
@@ -187,18 +189,15 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
           gap: 2rem;
           text-align: center;
         }
-        .nique-hero-center :global(.nique-hero-logo-wrap) {
-          width: min(62vw, 300px);
-          background: radial-gradient(
-            closest-side,
-            rgba(5, 5, 5, 0.92) 55%,
-            rgba(5, 5, 5, 0) 100%
-          );
+        .nique-hero-center :global(.nique-hero-showcase) {
+          width: 100%;
+          max-width: 360px;
         }
         .nique-hero-logo {
           display: block;
-          width: 100%;
+          width: clamp(110px, 30vw, 150px);
           height: auto;
+          margin: 0 auto 1.25rem;
           filter: drop-shadow(0 0 22px rgba(227, 174, 87, 0.18));
           animation: hero-logo-float 7s ease-in-out infinite;
           transition: filter var(--transition-slow);
@@ -217,14 +216,17 @@ export function Hero({ facadeImageUrl, venueGalleryUrls = [] }: HeroProps) {
         }
         @media (min-width: 1000px) {
           .nique-hero-center {
-            flex-direction: row-reverse;
+            flex-direction: row;
             justify-content: space-between;
             gap: 3.5rem;
             text-align: left;
           }
-          .nique-hero-center :global(.nique-hero-logo-wrap) {
-            flex: 0 0 min(36%, 460px);
-            width: auto;
+          .nique-hero-center :global(.nique-hero-showcase) {
+            flex: 0 0 min(38%, 420px);
+            max-width: none;
+          }
+          .nique-hero-logo {
+            margin-inline: 0;
           }
           .nique-hero-center :global(.nique-hero-copy) {
             flex: 1 1 0;
